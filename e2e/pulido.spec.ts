@@ -51,8 +51,8 @@ for (const width of [320, 375, 640, 1440]) {
     // la prueba deja de medir la frase más larga real: mantener en sincronía.
     const ROLES = [
       "Desarrollador Web Full-Stack",
-      "Especialista en .NET & MERN/PERN",
-      "Creador de interfaces modernas con agentes de IA",
+      ".NET y PERN de principio a fin",
+      "Dos años en operaciones de TI bancarias",
     ];
     const r = await page.evaluate((roles) => {
       const c = document.querySelector('[data-testid="hero-rol"]')!;

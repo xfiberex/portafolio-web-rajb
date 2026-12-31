@@ -175,6 +175,10 @@ const ICONOS_EN_RESERVA = [
   "Rust",
   "Vercel",
   "Windows App SDK",
+  "MongoDB",
+  "Mongoose",
+  "Prompt Engineering",
+  "Tauri 2",
 ];
 
 describe("inventario de iconos (T3-15)", () => {

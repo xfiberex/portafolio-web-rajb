@@ -17,8 +17,8 @@ const cvItemClass = "rounded-md px-3 py-2 text-sm text-muted hover:bg-surface-ho
 
 const ROLES = [
   "Desarrollador Web Full-Stack",
-  "Especialista en .NET & MERN/PERN",
-  "Creador de interfaces modernas con agentes de IA",
+  ".NET y PERN de principio a fin",
+  "Dos años en operaciones de TI bancarias",
 ] as const;
 
 /** react-type-animation intercala la pausa en ms detrás de cada frase. */
@@ -108,7 +108,7 @@ const Hero = () => {
           </div>
 
           <p className="mt-2 leading-relaxed">
-            Construyo aplicaciones modernas, escalables y accesibles con enfoque en rendimiento y buenas prácticas.
+            Construyo aplicaciones web con ASP.NET Core y con PostgreSQL, Express, React y Node.js.
           </p>
         </div>
 

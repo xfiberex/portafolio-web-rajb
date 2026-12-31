@@ -1,8 +1,8 @@
 # Ricky Angel Jiménez Bueno — Desarrollador Web Full-Stack
 
 > Desarrollador Full-Stack en Santo Domingo (República Dominicana), especializado en .NET
-> (ASP.NET Core, Blazor, C#) y en los stacks MERN/PERN (React, Node.js, Express, PostgreSQL,
-> MongoDB). Egresado de la Universidad Dominicana O&M.
+> (ASP.NET Core, Blazor, C#) y en el stack PERN (PostgreSQL, Express, React, Node.js).
+> Egresado de la Universidad Dominicana O&M.
 
 Este archivo resume el portafolio para herramientas automatizadas. La fuente de verdad es el
 propio sitio y los CV en PDF enlazados abajo. Contacto: rickyjimenez1820 [at] gmail [dot] com.

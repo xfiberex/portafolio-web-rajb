@@ -16,8 +16,8 @@ const About = () => (
       className="max-w-[65ch] space-y-4"
     >
       <motion.p variants={fadeUpVariant} className="leading-relaxed text-muted">
-        Desarrollador Full-Stack con dos ecosistemas completos: .NET (ASP.NET Core, Blazor, aplicaciones de escritorio)
-        y TypeScript (React, Next.js, Node/Express).
+        Desarrollador Full-Stack con dos stacks principales: .NET (ASP.NET Core, EF Core, SQL Server) y PERN
+        (PostgreSQL, Express, React y Node.js, con TypeScript).
       </motion.p>
 
       <motion.p variants={fadeUpVariant} className="leading-relaxed text-muted">
@@ -27,9 +27,13 @@ const About = () => (
       </motion.p>
 
       <motion.p variants={fadeUpVariant} className="leading-relaxed text-muted">
-        En paralelo he construido más de una docena de proyectos propios, con pruebas automatizadas, documentación de
-        decisiones técnicas y atención a seguridad y concurrencia. Todo lo que ves aquí está publicado y se puede
-        revisar.
+        En paralelo construyo proyectos propios con pruebas automatizadas, decisiones técnicas documentadas y atención a
+        seguridad y concurrencia. Todo lo que ves aquí está publicado y se puede revisar.
+      </motion.p>
+
+      <motion.p variants={fadeUpVariant} className="leading-relaxed text-muted">
+        Aprendí a programar sin asistentes y hoy uso IA a diario como herramienta: el diseño, la revisión y la
+        responsabilidad sobre el código son míos.
       </motion.p>
     </motion.div>
   </Section>
