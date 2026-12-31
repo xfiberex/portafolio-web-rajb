@@ -1,9 +1,7 @@
-import { ArrowRight, ChevronDown, Download, Github, Linkedin } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowRight, Github, Linkedin } from "lucide-react";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { fadeUpVariant, staggerContainer } from "../lib/animations";
-import { CV_ATS_URL, CV_URL } from "../lib/contact";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 import Section from "./ui/Section";
 
@@ -12,8 +10,6 @@ import Section from "./ui/Section";
     que casen con el alto de los demás botones de la fila. */
 const socialIconClass =
   "inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong text-muted hover:border-primary/50 hover:bg-surface-hover hover:text-foreground";
-
-const cvItemClass = "rounded-md px-3 py-2 text-sm text-muted hover:bg-surface-hover hover:text-foreground";
 
 const ROLES = [
   "Desarrollador Web Full-Stack",
@@ -28,35 +24,6 @@ const typedTextClass = "font-medium text-primary";
 
 const Hero = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const cvRef = useRef<HTMLDetailsElement>(null);
-
-  /* <details> nativo da teclado y `aria-expanded` gratis, pero no cierra
-     con Escape ni al pulsar fuera. Se añade a mano para que se comporte
-     como el menú móvil del Navbar y el lightbox, que ya siguen ese
-     contrato. */
-  useEffect(() => {
-    const cerrar = () => {
-      if (cvRef.current) cvRef.current.open = false;
-    };
-
-    const alPulsarTecla = (evento: KeyboardEvent) => {
-      if (evento.key !== "Escape" || !cvRef.current?.open) return;
-      cerrar();
-      cvRef.current?.querySelector("summary")?.focus();
-    };
-
-    const alPulsarFuera = (evento: PointerEvent) => {
-      if (!cvRef.current?.open) return;
-      if (!cvRef.current.contains(evento.target as Node)) cerrar();
-    };
-
-    document.addEventListener("keydown", alPulsarTecla);
-    document.addEventListener("pointerdown", alPulsarFuera);
-    return () => {
-      document.removeEventListener("keydown", alPulsarTecla);
-      document.removeEventListener("pointerdown", alPulsarFuera);
-    };
-  }, []);
 
   return (
     <Section id="home" divider={false}>
@@ -115,7 +82,7 @@ const Hero = () => {
         {/*
           Una sola fila para TODAS las acciones del Hero. Todos los controles
           miden 44px de alto, así que la línea queda alineada sin ajustes.
-          Antes eran tres filas (CTAs, CV, sociales), que era justo lo que
+          Antes eran tres filas (CTAs, CV y sociales; el CV ya no se publica), que era justo lo que
           hacía que ocho acciones parecieran ocho decisiones (T2-16).
         */}
         <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap items-center gap-4">
@@ -133,27 +100,6 @@ const Hero = () => {
           >
             Contactar
           </a>
-
-          {/*
-            Un solo control para los dos CV (T2-16), con las etiquetas dichas
-            en claro: "CV-ATS" era jerga que un reclutador no descifra (T2-17).
-          */}
-          <details ref={cvRef} className="group relative">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-border-strong px-4 py-3 text-sm text-muted hover:border-primary/50 hover:bg-surface-hover hover:text-foreground">
-              <Download size={16} aria-hidden="true" />
-              Descargar CV
-              <ChevronDown size={14} aria-hidden="true" className="transition-transform group-open:rotate-180" />
-            </summary>
-            {/* `absolute`: abrir el panel no debe empujar la página. */}
-            <div className="absolute z-20 mt-2 flex w-max flex-col gap-1 rounded-lg border border-border bg-elevated p-1 shadow-lg">
-              <a href={CV_URL} download className={cvItemClass}>
-                CV en PDF
-              </a>
-              <a href={CV_ATS_URL} download className={cvItemClass}>
-                CV en texto plano (ATS)
-              </a>
-            </div>
-          </details>
 
           {/*
             Iconos sin texto: bajan el peso de dos acciones terciarias. El

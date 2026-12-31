@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import { CV_URL, EMAIL_PARTS, buildEmail } from "../../lib/contact";
+import { EMAIL_PARTS, buildEmail } from "../../lib/contact";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -60,10 +60,10 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             </a>
 
             <a
-              href={CV_URL}
+              href="https://www.linkedin.com/in/ricky-angel-jimenez-bueno-52659928a"
               className="inline-flex items-center justify-center rounded-lg border border-border-strong px-6 py-3 text-sm text-muted hover:bg-surface-hover hover:text-foreground"
             >
-              Descargar mi CV en PDF
+              Ver mi perfil de LinkedIn
             </a>
 
             <button

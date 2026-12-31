@@ -216,7 +216,6 @@ Dos workflows en [`.github/workflows/`](.github/workflows/):
 ```
 portafolio-web/
 ├── public/
-│   ├── assets/                     Los dos PDF del CV
 │   ├── fonts/                      Inter auto-hospedada (.woff2) + licencia SIL OFL
 │   ├── projects/                   Capturas de los proyectos (.webp)
 │   ├── favicon.svg
@@ -279,7 +278,7 @@ portafolio-web/
 │   │   ├── animations.ts           Variantes de Framer Motion
 │   │   ├── assets.ts               toAssetUrl y safeExternalUrl
 │   │   ├── assets.test.ts          Casos borde de ambos helpers
-│   │   ├── contact.ts              Email y rutas de los CV
+│   │   ├── contact.ts              Email de contacto
 │   │   ├── contact.test.ts         El email literal no aparece en ningún fuente
 │   │   ├── csp.test.ts             El hash del script inline coincide con netlify.toml
 │   │   ├── docs.test.ts            Enlaces sin esquema y marcadores en los .md
@@ -312,7 +311,7 @@ portafolio-web/
 - **🎓 Educación**: Formación académica
 - **📜 Certificaciones**: Cursos y certificaciones
 - **📞 Contacto**: Email directo y redes sociales (no hay formulario)
-- **🚫 Sin JavaScript**: un bloque `<noscript>` con nombre, rol, email y enlaces a CV, GitHub
+- **🚫 Sin JavaScript**: un bloque `<noscript>` con nombre, rol, email y enlaces a GitHub
   y LinkedIn, para que la página nunca quede en blanco
 
 ## 🌐 Despliegue
@@ -384,8 +383,7 @@ expone al frontend las variables con prefijo `VITE_`.
 ### Performance
 - Build ultrarrápido con Vite 7
 - Cache inmutable **solo** en lo que lleva hash de contenido (`/assets/*.js`, `/assets/*.css`)
-  y en las fuentes, cuyo nombre se cambia al actualizarlas. Los PDF del CV comparten carpeta
-  con el build pero **no** llevan hash, así que van a un día con `must-revalidate` (T2-20)
+  y en las fuentes, cuyo nombre se cambia al actualizarlas
 - Imágenes con `loading="lazy"` nativo
 - **Sin code splitting, y es deliberado**: un único chunk de ~127 kB gzip. Medido con
   `npm run analyze`, dividirlo no ayudaría al LCP — `Hero.tsx` y `Navbar.tsx` importan Framer

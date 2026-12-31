@@ -18,6 +18,11 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ## [Sin publicar]
 
+### Eliminado
+
+- **Los dos CV en PDF** y sus enlaces (Hero, `<noscript>`, `llms.txt` y pantalla de error). Cada
+  postulación lleva un CV adaptado a la oferta, así que uno genérico público se desactualizaba.
+
 ### Añadido
 
 - **Tema claro y conmutador**, con la preferencia del sistema como valor por defecto y

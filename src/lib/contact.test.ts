@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { buildEmail, EMAIL_PARTS, CV_URL, CV_ATS_URL } from "./contact";
+import { buildEmail, EMAIL_PARTS } from "./contact";
 
 describe("buildEmail", () => {
   it("ensambla las tres partes", () => {
@@ -10,12 +10,6 @@ describe("buildEmail", () => {
 
   it("no toca las partes: no recorta ni pasa a minúsculas", () => {
     expect(buildEmail([" A ", "Example", "ORG"])).toBe(" A @Example.ORG");
-  });
-});
-
-describe("las URLs del CV apuntan a los dos PDF", () => {
-  it.each([CV_URL, CV_ATS_URL])("%s termina en .pdf", (url) => {
-    expect(url).toMatch(/\.pdf$/);
   });
 });
 

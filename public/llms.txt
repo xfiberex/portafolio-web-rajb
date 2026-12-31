@@ -5,12 +5,7 @@
 > Egresado de la Universidad Dominicana O&M.
 
 Este archivo resume el portafolio para herramientas automatizadas. La fuente de verdad es el
-propio sitio y los CV en PDF enlazados abajo. Contacto: rickyjimenez1820 [at] gmail [dot] com.
-
-## Currículum
-
-- [CV](https://portafolio-web-rajb.netlify.app/assets/CV-Ricky%20Angel%20Jim%C3%A9nez%20Bueno-07-09-2026.pdf): versión con diseño
-- [CV compatible con ATS](https://portafolio-web-rajb.netlify.app/assets/ATS-CV-Ricky%20Angel%20Jim%C3%A9nez%20Bueno-07-09-2026.pdf): texto plano, pensado para sistemas de selección automatizados
+propio sitio. Contacto: rickyjimenez1820 [at] gmail [dot] com.
 
 ## Proyectos destacados
 

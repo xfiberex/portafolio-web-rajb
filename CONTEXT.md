@@ -71,8 +71,6 @@ portafolio-web-rajb/
 ├── .prettierignore             Excluye los .md: ROADMAP y CONTEXT estan maquetados
 │                               a mano y Prettier reflotaria sus tablas.
 ├── public/
-│   ├── assets/                 Los dos PDF del CV. Comparten carpeta con el build de
-│   │                           Vite, y por eso la regla de caché va por extensión.
 │   ├── projects/               Capturas de los proyectos, en WebP (ver decisiones).
 │   ├── fonts/                  Inter auto-hospedada (variable, subsets latin y latin-ext)
 │   │                           y su licencia SIL OFL.
@@ -123,7 +121,7 @@ portafolio-web-rajb/
 │   ├── lib/
 │   │   ├── animations.ts       Variantes de Framer Motion. Fuente única de verdad.
 │   │   ├── assets.ts           toAssetUrl (BASE_URL) y safeExternalUrl (bloquea javascript:).
-│   │   ├── contact.ts          Email y rutas de los CV, en un solo sitio.
+│   │   ├── contact.ts          Email de contacto, en un solo sitio.
 │   │   ├── tech-icons.ts       pickColor y pickIconKey (devuelve la CLAVE, no el dibujo:
 │   │   │                       varias claves comparten el mismo path).
 │   │   └── *.test.ts           Unitarios: assets, contact, csp, docs, tech-icons.
