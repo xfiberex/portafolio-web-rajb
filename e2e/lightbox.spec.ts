@@ -9,7 +9,7 @@ import { revelarTodaLaPagina } from "./util/pagina";
  * separado sin que nada más lo note.
  */
 
-const DISPARADOR = 'button[aria-label^="Ampliar imagen de"]';
+const DISPARADOR = 'button[aria-label^="Ver imagen ampliada de"]';
 const CIERRE = 'button[aria-label="Cerrar visor de imagen"]';
 
 test.describe("Lightbox", () => {
@@ -20,7 +20,7 @@ test.describe("Lightbox", () => {
 
   test("abre con el foco en el cierre, atrapa el Tab y lo devuelve al disparador", async ({ page }) => {
     const disparador = page.locator(DISPARADOR).first();
-    await expect(disparador, "ningún proyecto ofrece «Ampliar imagen»: cambió ProjectLinks").toBeVisible();
+    await expect(disparador, "ningún proyecto ofrece «Ver imagen ampliada»: cambió ProjectLinks").toBeVisible();
 
     /* El overflow del body ANTES de abrir, para comparar con el de después
        de cerrar. No se asume que sea "": Lightbox guarda y restaura el

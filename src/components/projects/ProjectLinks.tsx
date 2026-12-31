@@ -42,7 +42,7 @@ const ProjectLinks = ({ project, onPreview }: ProjectLinksProps) => {
             type="button"
             onClick={onPreview}
             className={linkClass}
-            aria-label={`Ampliar imagen de ${project.title}`}
+            aria-label={`Ver imagen ampliada de ${project.title}`}
           >
             <Maximize2 size={18} aria-hidden="true" />
             Ver

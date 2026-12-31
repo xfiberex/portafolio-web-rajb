@@ -179,6 +179,9 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ### Corregido
 
+- **El botón «Ver» de los proyectos incluye su texto visible en el nombre accesible** (WCAG
+  2.5.3): pasa de «Ampliar imagen de…» a «Ver imagen ampliada de…», para que el control por voz
+  lo encuentre. Lo detectó axe 4.14.
 - **Dos datos no coincidían con el CV.** La carrera empezaba en 05/2019 en el portafolio y en
   01/2019 en el CV, y el gestor de tareas en Blazor figuraba con .NET 9 cuando usa .NET 10.
   Se tomó el CV como fuente de verdad.
