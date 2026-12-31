@@ -286,6 +286,9 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ### Interno
 
+- **Dependencias al día sin saltos mayores**: React 19.3, Tailwind 4.3, Framer Motion 12.43,
+  Vite 7.3.8, Playwright 1.66 y `@lhci/cli` 0.18 (Lighthouse 13). `npm audit` pasa de 39 avisos
+  a **0**. El JS crece de 127 a 140 kB gzip, por `react-dom` y Framer Motion.
 - El verificador de enlaces (`links.yml`) ahora cubre `README.md`, `ROADMAP.md`, `CONTEXT.md`,
   `CHANGELOG.md` y `docs/**/*.md`: las URLs vigiladas pasan de 21 a 42.
 - Auditoría técnica completa de las 13 áreas, con verificación sobre la aplicación desplegada

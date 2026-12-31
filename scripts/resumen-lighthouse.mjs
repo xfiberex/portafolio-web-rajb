@@ -78,6 +78,7 @@ console.log(
     `CLS ${porAuditoria("cumulative-layout-shift").toFixed(3)} (0.1) · ` +
     `JS ${kB(js)} kB (160)`,
 );
-console.log(
-  `  elemento LCP: ${informes[0].audits["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.snippet ?? "?"}`,
-);
+/* Lighthouse 13 quitó `largest-contentful-paint-element`: el nodo va ahora
+   dentro de `lcp-breakdown-insight`. */
+const nodoLcp = informes[0].audits["lcp-breakdown-insight"]?.details?.items?.find((i) => i.type === "node");
+console.log(`  elemento LCP: ${nodoLcp?.snippet ?? "?"}`);

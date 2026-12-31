@@ -181,7 +181,7 @@ npm run test:visual:update
 #    MSYS_NO_PATHCONV: sin el, Git Bash traduce `-w /work` a una ruta de
 #    Windows y docker rechaza el comando. Probado.
 MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/work" -v /work/node_modules -w /work \
-  mcr.microsoft.com/playwright:v1.63.0-noble \
+  mcr.microsoft.com/playwright:v1.66.1-noble \
   bash -c "npm ci && npm run build && npm run test:visual:update"
 ```
 

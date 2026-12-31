@@ -1432,6 +1432,14 @@ el build.
     riesgo. La tarea sigue abierta a propósito, pero ya no por trabajo pendiente: se cierra en
     cuanto `@lhci/cli` publique una versión que actualice `lighthouse`, `tmp` y `uuid`. Para
     comprobarlo: `npm view @lhci/cli version` (hoy 0.15.1, de junio de 2025).
+  - **Avance 2026-12-31:** salió `@lhci/cli` 0.18.0 y se actualizó todo lo compatible.
+    **`npm audit`: 0** (eran 39). Quedan los saltos mayores: Vite 8, Framer Motion 15,
+    lucide-react 1 y TypeScript 7.
+
+    ⚠️ **Los LCP de Lighthouse 12 y 13 no se comparan.** El mismo build de antes de actualizar da
+    2481 ms con la 12 y **905 ms** con la 13; el actualizado, 906 ms. La web no es más rápida:
+    cambió el cálculo, así que el margen de 112 ms ya no aplica y el umbral de 2500 ms queda
+    muy holgado.
 
 - [x] **[T4-02] Ajustar tres cabeceras de seguridad**
   - **Área:** Seguridad · **Ubicación:** `netlify.toml:23-38,66,75`

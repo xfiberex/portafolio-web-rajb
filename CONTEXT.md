@@ -20,11 +20,11 @@ meses después, o desde otro equipo y otra sesión de chat, sin perder nada de l
 | **Repositorio** | https://github.com/xfiberex/portafolio-web-rajb |
 | **Producción** | https://portafolio-web-rajb.netlify.app/ |
 | **Versión declarada** | `2.0.0` en `package.json`, etiquetada como `v2.0.0` (T2-21) |
-| **Stack** | React 19.2 · TypeScript 5.9 · Vite 7.3 · Tailwind CSS 4.1 · Framer Motion 12.23 |
-| **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 7 y ESLint 10) |
+| **Stack** | React 19.3 · TypeScript 5.9 · Vite 7.3 · Tailwind CSS 4.3 · Framer Motion 12.43 |
+| **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 7 y ESLint 10); `npm run lighthouse` pide ≥ 22.19 |
 | **Despliegue** | Netlify, build `npm run build`, publica `dist/` |
 | **Nº de pruebas** | **110** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
-| **Build medido** | 388.60 kB JS (127.31 kB gzip) · 34.41 kB CSS (6.98 kB gzip) · un solo chunk |
+| **Build medido** | 429.41 kB JS (139.51 kB gzip) · 34.83 kB CSS (7.06 kB gzip) · un solo chunk |
 | **Imágenes publicadas** | 342 kB (6 capturas WebP + la tarjeta social). Antes: 1.68 MB |
 | **Peticiones a terceros** | **0.** La fuente se auto-hospeda desde 2026-09-08 |
 | **Planificación** | [ROADMAP.md](ROADMAP.md) — 2 tareas abiertas (T4-01 y T4-06); Tiers 0 a 3 cerrados |
@@ -718,7 +718,7 @@ y **el volumen anónimo sobre `node_modules` no es opcional**:
 
 ```bash
 docker run --rm -v "$(pwd -W):/work" -v /work/node_modules -w /work \
-  mcr.microsoft.com/playwright:v1.63.0-noble \
+  mcr.microsoft.com/playwright:v1.66.1-noble \
   bash -c "npm ci && npm run build && npm run test:visual:update"
 ```
 
@@ -914,7 +914,7 @@ icono sin sacarlo de la lista, falla igual que si añade un tag sin icono.
 | `npm run test:visual` | 6 snapshots del pliegue (2 temas x 3 anchos), sin tolerancia | Lineas base por plataforma |
 | `npm run lighthouse` | Presupuestos de rendimiento | Chrome instalado |
 | `npm run medir:lcp` | FCP, LCP y CLS con todos los candidatos de LCP | `npm run preview` en otra terminal |
-| `npm audit` | Vulnerabilidades de dependencias | Las 3 actuales son transitivas y solo de desarrollo |
+| `npm audit` | Vulnerabilidades de dependencias | 0 desde el 2026-12-31 |
 | `npx vite build --sourcemap --outDir dist-map` | Build con sourcemaps para atribuir código minificado de una traza | Directorio temporal: **borrarlo después**, no está en `.gitignore` |
 
 CI corre, en este orden: `type-check`, `lint`, `format:check`, `test`, `build`, y despues
