@@ -223,7 +223,7 @@ portafolio-web/
 │   ├── placeholder.svg             Reemplazo si falla la carga de una captura
 │   ├── robots.txt
 │   └── sitemap.xml
-├── e2e/                            End-to-end con Playwright (46 + 6 visuales)
+├── e2e/                            End-to-end con Playwright (43 + 6 visuales)
 │   ├── util/pagina.ts              Revelado de la página y detección de desbordes
 │   ├── a11y.spec.ts                axe-core sobre la página revelada
 │   ├── lightbox.spec.ts            Contrato de diálogo modal: foco, Tab, Escape, scroll

@@ -19,17 +19,17 @@ meses después, o desde otro equipo y otra sesión de chat, sin perder nada de l
 |---|---|
 | **Repositorio** | https://github.com/xfiberex/portafolio-web-rajb |
 | **Producción** | https://portafolio-web-rajb.netlify.app/ |
-| **Versión declarada** | `2.0.0` en `package.json` — **sin ningún tag de git** (ver T2-21) |
+| **Versión declarada** | `2.0.0` en `package.json`, etiquetada como `v2.0.0` (T2-21) |
 | **Stack** | React 19.2 · TypeScript 5.9 · Vite 7.3 · Tailwind CSS 4.1 · Framer Motion 12.23 |
 | **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 7 y ESLint 10) |
 | **Despliegue** | Netlify, build `npm run build`, publica `dist/` |
-| **Nº de pruebas** | **117** unitarios (Vitest) + **46** e2e + **6** snapshots visuales (Playwright). Todos en CI |
-| **Build medido** | 389.63 kB JS (127.51 kB gzip) · 34.46 kB CSS (7.04 kB gzip) · un solo chunk |
+| **Nº de pruebas** | **110** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
+| **Build medido** | 388.60 kB JS (127.31 kB gzip) · 34.41 kB CSS (6.98 kB gzip) · un solo chunk |
 | **Imágenes publicadas** | 342 kB (6 capturas WebP + la tarjeta social). Antes: 1.68 MB |
 | **Peticiones a terceros** | **0.** La fuente se auto-hospeda desde 2026-09-08 |
-| **Planificación** | [ROADMAP.md](ROADMAP.md) — 6 tareas abiertas (T2-21 y cinco de Tier 4); Tiers 0 a 3 cerrados |
+| **Planificación** | [ROADMAP.md](ROADMAP.md) — 2 tareas abiertas (T4-01 y T4-06); Tiers 0 a 3 cerrados |
 | **Historial** | [CHANGELOG.md](CHANGELOG.md) |
-| **Última actualización** | 2026-09-10 |
+| **Última actualización** | 2026-12-31 |
 
 ---
 
@@ -162,7 +162,8 @@ Lo que la sesión del 2026-09-10 dejó aprendido y conviene no olvidar:
   `playwright.config.ts`; las pruebas que necesitan el claro lo piden con `emulateMedia`.
 - **El reparto en columnas de Competencias está calculado**, no a ojo (`columna` en
   `src/data/skills.ts`). Si cambia el contenido y `e2e/pulido.spec.ts` falla por el
-  estiramiento, hay que recalcularlo (procedimiento en ROADMAP, T3-12).
+  estiramiento, hay que recalcularlo (procedimiento en ROADMAP, T3-12), midiendo los altos
+  **en Windows y en Linux**: el texto parte distinto y puede pasar en uno y fallar en el otro.
 - **Una prueba «flaky» sin causa encontrada: el skip link** (`e2e/navegacion.spec.ts`). Falló
   una vez en CI (el enlace existía pero no recibió el foco tras el primer Tab) y pasó en el
   reintento. En local: 1 fallo en 40 una vez, y después 0 en 500 repeticiones con y sin la
@@ -908,8 +909,8 @@ icono sin sacarlo de la lista, falla igual que si añade un tag sin icono.
 | `npm run lint` | ESLint sobre 53 archivos | — |
 | `npm run format:check` | Prettier sobre 63 archivos. Falla si algo esta sin formatear | Corre en CI tras el lint |
 | `npm run format` | Aplica el formato | Los `.md` quedan fuera (`.prettierignore`) |
-| `npm test` | 117 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
-| `npm run test:e2e` | 46 tests de extremo a extremo (Playwright) sobre el build | Chromium instalado |
+| `npm test` | 110 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
+| `npm run test:e2e` | 43 tests de extremo a extremo (Playwright) sobre el build | Chromium instalado |
 | `npm run test:visual` | 6 snapshots del pliegue (2 temas x 3 anchos), sin tolerancia | Lineas base por plataforma |
 | `npm run lighthouse` | Presupuestos de rendimiento | Chrome instalado |
 | `npm run medir:lcp` | FCP, LCP y CLS con todos los candidatos de LCP | `npm run preview` en otra terminal |

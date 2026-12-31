@@ -1163,6 +1163,12 @@ el build.
     Límite conocido: a 1024 px la tercera columna se estira 80 px, porque el reparto está
     optimizado para 1440. La prueba mide 1440.
 
+    **Recalculado el 2026-12-31** al enfocar el contenido en .NET y PERN: en CI la tercera
+    columna se estiraba 61 px (límite: 60), aunque en Windows pasaba con 33. «Bases de datos &
+    ORMs» parte en una línea más en Windows que en Linux, así que los altos se midieron **en los
+    dos sistemas** y se eligió el reparto con el peor caso más bajo. Estiramiento a 1440:
+    37 / 23 / 0 px en Windows y 37 / 51 / 0 en Linux. A 1024, el máximo baja de 85 a 57 px.
+
 - [x] **[T3-13] Eliminar el código muerto de `ObfuscatedEmail`**
   - **Área:** Refactorización · **Ubicación:** `src/components/ui/ObfuscatedEmail.tsx:11,19-23,36-46` ·
     `src/components/Contact.tsx:43-53`

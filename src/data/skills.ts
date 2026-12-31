@@ -29,7 +29,7 @@ export const skills: Skill[] = [
   {
     category: "Bases de datos & ORMs",
     formato: "texto",
-    columna: 3,
+    columna: 2,
     items: ["SQL Server", "PostgreSQL", "Entity Framework Core", "Prisma", "ADO.NET"],
   },
   {
@@ -60,7 +60,7 @@ export const skills: Skill[] = [
   {
     category: "Herramientas & DevOps",
     formato: "texto",
-    columna: 2,
+    columna: 3,
     items: [
       "Git",
       "GitHub",

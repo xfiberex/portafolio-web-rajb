@@ -103,6 +103,11 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ### Cambiado
 
+- **El portafolio se enfoca en .NET y PERN.** Cambian el texto del Hero y «Sobre mí»; Sistema de
+  Ventas pasa a destacados y KiosGo a otros proyectos, también en `llms.txt`. Salen de
+  Competencias MongoDB, MySQL, Mongoose, Firebase y Tauri + Rust.
+- **Reparto de columnas de Competencias recalculado** tras ese cambio de contenido: «Bases de
+  datos & ORMs» pasa a la columna 2 y «Herramientas & DevOps» a la 3.
 - **Competencias con jerarquía**: Frontend y Backend destacados como «Stack principal»; el
   resto en texto, y Principios como lista en vez de etiquetas. En escritorio, tres columnas
   sin huecos que cierran en un rectángulo. La sección mide un 38 % menos en escritorio y un
