@@ -39,14 +39,11 @@ const todosLosTags = (): string[] => {
 const SIN_LOGOTIPO_POR_DISENO = [
   // (a) competencias, no productos
   "Control de acceso por rol",
-  "Detección de reúso de token",
   "OAuth 2.0 con PKCE",
-  "Pruebas de carga",
   "Rate limiting",
   "Registro de decisiones técnicas (ADRs)",
   // (b) productos sin marca disponible en simple-icons
   "Playwright (E2E)",
-  "Supertest",
 ];
 
 /**
@@ -168,7 +165,6 @@ const ICONOS_EN_RESERVA = [
   "Gemini",
   "GitHub Copilot",
   "Google Antigravity",
-  "JavaScript",
   "Neon",
   "Netlify",
   "Python",
@@ -179,6 +175,12 @@ const ICONOS_EN_RESERVA = [
   "Mongoose",
   "Prompt Engineering",
   "Tauri 2",
+  "ADO.NET",
+  "Bootstrap",
+  "Inno Setup",
+  "MVC",
+  "MVVM",
+  "Vite",
 ];
 
 describe("inventario de iconos (T3-15)", () => {

@@ -18,6 +18,14 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **Competencias reducidas a lo principal**, para que se lea antes el perfil .NET y PERN. Salen,
+  entre otras, Next.js, Zustand, Zod, Bootstrap, ADO.NET, WPF y Supertest; entran JavaScript y
+  GitHub Actions. Se recalcula el reparto en columnas.
+- **El gestor de tareas en Blazor pasa a destacados** y Sistema de Ventas Web a «Otros proyectos».
+  La tarjeta de Blazor suma dos características: permisos por menú e historial con el usuario.
+
 ### Eliminado
 
 - **Los dos CV en PDF** y sus enlaces (Hero, `<noscript>`, `llms.txt` y pantalla de error). Cada

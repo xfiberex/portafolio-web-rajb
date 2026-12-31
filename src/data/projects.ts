@@ -57,6 +57,22 @@ export const projects: Project[] = [
     backend: "https://github.com/xfiberex/Stockly-B",
   },
   {
+    title: "Sistema de Gestión de Tareas Recurrentes",
+    subtitle: ".NET Blazor · Aplicación Web Full-Stack con Blazor WebAssembly y .NET 10",
+    description:
+      "Aplicación empresarial para gestión de tareas recurrentes con calendario interactivo y servicios automatizados.",
+    image: "/projects/S-Blazor-TDApp.webp",
+    features: [
+      "Calendario interactivo con programación de tareas por días específicos",
+      "Roles y permisos de acceso configurables por menú",
+      "Historial de procesos con el usuario que registró cada uno",
+      "Panel de reportes y seguimiento de procesos completados",
+      "API RESTful documentada con Swagger y servicios en segundo plano",
+    ],
+    tags: ["Blazor", ".NET 10", "WebAssembly", "EF Core", "SQL Server", "Swagger/OpenAPI", "Background Services"],
+    github: "https://github.com/xfiberex/S_Blazor_TDApp",
+  },
+  {
     title: "Sistema de Ventas Web",
     subtitle: "ASP.NET Core MVC · Gestión de ventas con arquitectura en capas",
     description:
@@ -79,20 +95,6 @@ export const projects: Project[] = [
       "PDF Reports",
     ],
     github: "https://github.com/xfiberex/SistemaVenta_ASP.NET_CORE_MVC",
-  },
-  {
-    title: "Sistema de Gestión de Tareas Recurrentes",
-    subtitle: ".NET Blazor · Aplicación Web Full-Stack con Blazor WebAssembly y .NET 10",
-    description:
-      "Aplicación empresarial para gestión de tareas recurrentes con calendario interactivo y servicios automatizados.",
-    image: "/projects/S-Blazor-TDApp.webp",
-    features: [
-      "Calendario interactivo con programación de tareas por días específicos",
-      "Panel de reportes y seguimiento de procesos completados",
-      "API RESTful documentada con Swagger y servicios en segundo plano",
-    ],
-    tags: ["Blazor", ".NET 10", "WebAssembly", "EF Core", "SQL Server", "Swagger/OpenAPI", "Background Services"],
-    github: "https://github.com/xfiberex/S_Blazor_TDApp",
   },
   {
     title: "KiosGo - Sistema de Kiosko de Comida",
