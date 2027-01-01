@@ -30,7 +30,7 @@ const SectionHeader = ({ title, subtitle, action }: SectionHeaderProps) => (
         {title}
       </motion.h2>
       {subtitle && (
-        <motion.p variants={fadeUpVariant} className="mt-3 max-w-2xl text-lg text-muted">
+        <motion.p variants={fadeUpVariant} className="mt-3 max-w-2xl text-lg text-balance text-muted">
           {subtitle}
         </motion.p>
       )}

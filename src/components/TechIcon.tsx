@@ -3,6 +3,14 @@ import { pickColor, pickIconKey } from "../lib/tech-icons";
 
 /** Marcas casi blancas (Express, GitHub, TanStack Query…): sobre el tema claro no se ven. */
 const CASI_BLANCOS = new Set(["#E5E7EB", "#E6EDF3", "#ECE8D1"]);
+/** Marcas claras con color propio (React, Tailwind, Vitest…): en el tema claro se oscurecen. */
+const CLAROS = new Set(["#61DAFB", "#38BDF8", "#06B6D4", "#85EA2D", "#FCC72B", "#FFCA28"]);
+
+const claseDeTema = (color: string) => {
+  if (CASI_BLANCOS.has(color)) return " icono-casi-blanco";
+  if (CLAROS.has(color)) return " icono-claro";
+  return "";
+};
 
 /**
  * TechIcon Component
@@ -58,7 +66,7 @@ export default function TechIcon({
       {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": title || name })}
       width={px}
       height={px}
-      className={CASI_BLANCOS.has(color) ? `${className} icono-casi-blanco` : className}
+      className={`${className}${claseDeTema(color)}`}
       style={{ color }}
       fill="currentColor"
     >

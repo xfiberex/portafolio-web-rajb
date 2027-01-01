@@ -224,9 +224,10 @@ portafolio-web/
 │   ├── placeholder.svg             Reemplazo si falla la carga de una captura
 │   ├── robots.txt
 │   └── sitemap.xml
-├── e2e/                            End-to-end con Playwright (43 + 6 visuales)
+├── e2e/                            End-to-end con Playwright (48 + 6 visuales)
 │   ├── util/pagina.ts              Revelado de la página y detección de desbordes
 │   ├── a11y.spec.ts                axe-core sobre la página revelada
+│   ├── contacto.spec.ts            Enlace de correo y «Copiar correo»
 │   ├── lightbox.spec.ts            Contrato de diálogo modal: foco, Tab, Escape, scroll
 │   ├── navegacion.spec.ts          Menú móvil, skip link y `aria-current`
 │   ├── responsive.spec.ts          Cero scroll horizontal a 320/360/768/1280/1440
@@ -243,7 +244,7 @@ portafolio-web/
 │   ├── components/
 │   │   ├── projects/
 │   │   │   ├── ProjectCard.tsx     Dos disposiciones: "featured" y "row"
-│   │   │   └── ProjectLinks.tsx    Repo, ampliar, frontend, backend, demo
+│   │   │   └── ProjectLinks.tsx    Código (uno o dos repos) y demo
 │   │   ├── ui/
 │   │   │   ├── ErrorBoundary.tsx   Fallback cuando el árbol React revienta
 │   │   │   ├── Lightbox.tsx        Visor modal con contrato de diálogo
@@ -252,7 +253,6 @@ portafolio-web/
 │   │   │   ├── SkipLink.tsx        Salta la navegación; visible al recibir foco
 │   │   │   └── TechTags.tsx        Lista de tecnologías
 │   │   ├── About.tsx
-│   │   ├── Certificates.tsx
 │   │   ├── Contact.tsx
 │   │   ├── Education.tsx
 │   │   ├── Experience.tsx
@@ -369,8 +369,8 @@ Puedes personalizar:
 
 ### Variables de entorno
 
-**El proyecto no usa ninguna.** No hay `.env`, ni claves de API, ni backend: el botón de
-contacto abre el cliente de correo con un `mailto:`. Si algún día hiciera falta, Vite solo
+**El proyecto no usa ninguna.** No hay `.env`, ni claves de API, ni backend: el
+contacto es un enlace `mailto:` y un botón que copia la dirección. Si algún día hiciera falta, Vite solo
 expone al frontend las variables con prefijo `VITE_`.
 
 ### Añadir Nuevas Secciones

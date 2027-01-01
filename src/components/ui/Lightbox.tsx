@@ -94,7 +94,7 @@ const Lightbox = ({ src, alt, onClose }: LightboxProps) => {
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="relative flex w-full max-w-6xl items-center justify-center"
+        className="flex max-w-full flex-col items-end gap-3"
         onClick={(event) => event.stopPropagation()}
       >
         <span id={titleId} className="sr-only">
@@ -105,17 +105,23 @@ const Lightbox = ({ src, alt, onClose }: LightboxProps) => {
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="absolute -top-4 -right-2 inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-elevated text-muted shadow-lg hover:bg-primary-strong hover:text-primary-foreground sm:top-2 sm:right-2"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong bg-elevated text-foreground hover:bg-primary-strong hover:text-primary-foreground"
           aria-label="Cerrar visor de imagen"
         >
-          <X size={22} />
+          <X size={20} aria-hidden="true" />
         </button>
 
-        <img
-          src={src}
-          alt={alt}
-          className="max-h-[85vh] max-w-[95vw] rounded-card border border-border object-contain shadow-2xl sm:max-w-[90vw]"
-        />
+        {/* En móvil la captura entera cabía a 370 px de ancho y no se leía nada:
+            se muestra por alto y se recorre de lado. `tabIndex` para poder
+            desplazarla también con el teclado. */}
+        <div
+          tabIndex={0}
+          role="group"
+          aria-label="Captura; desplázala si no cabe entera"
+          className="max-w-full overflow-x-auto rounded-card border border-border"
+        >
+          <img src={src} alt={alt} className="block h-[65dvh] max-w-none sm:h-auto sm:max-h-[80dvh] sm:max-w-full" />
+        </div>
       </motion.div>
     </motion.div>,
     document.body,

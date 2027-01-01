@@ -28,6 +28,22 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md); las tareas cerradas, en
   marca unos 905, así que el límite anterior ya no avisaba de nada.
 - **Las acciones de GitHub de `ci.yml` pasan a la v7**, que usa Node 24.
 - **Las tareas cerradas del ROADMAP se mueven a [HISTORY.md](HISTORY.md)**, sin cambiar sus IDs.
+- **Los enlaces al código van junto a la imagen** y se reconocen como tales: sobre la captura en los
+  destacados y debajo de la foto en «Otros proyectos». La fila del pie dejaba huecos distintos en
+  cada tarjeta. «Ver» desaparece: ahora se amplía pulsando la captura.
+- **Tarjetas de proyecto más cortas**: una frase, tres puntos con el más fuerte primero y cinco o
+  seis tecnologías, sin recortes ni «+2 más». Se quita la demo del portafolio, que llevaba a la
+  misma página.
+- **Contacto dice qué puesto se busca y en qué modalidad.** Se borran los subtítulos que repetían el
+  título de su sección, y las fechas y los nombres de tecnologías siguen un solo formato.
+- **Seis iconos pasan a ser los oficiales** de simple-icons (TypeScript, Blazor, Express, Swagger,
+  Prisma y Docker), y C# lleva una almohadilla.
+- **El visor de capturas** saca el botón de cerrar de la imagen y, en móvil, la muestra a un tamaño
+  legible que se recorre de lado.
+- **Los certificados se unen a Educación** como lista de cursos con nombres cortos. El menú baja de
+  siete a seis enlaces y `#certificates` sigue funcionando.
+- **El texto animado del Hero empieza por la experiencia en banca**, que antes salía la tercera, a los
+  12,9 s. Con movimiento reducido es la única frase que se ve.
 - **Competencias pasa de ocho tarjetas a una cinta en movimiento** con las 14 tecnologías, y cuatro
   listas fijas debajo. Ninguna se repite y la sección ocupa menos. Tiene botón de pausa y, con
   movimiento reducido, se queda quieta y completa. Salen JavaScript, HTML5, CSS3, POO, APIs REST,
@@ -201,6 +217,12 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md); las tareas cerradas, en
 
 ### Corregido
 
+- **El menú móvil no llevaba a ninguna sección.** Se cerraba y la página no se movía: al animar
+  `height` hasta 0, Framer Motion restauraba el scroll y cancelaba el desplazamiento. Las pruebas
+  no lo veían porque corren con movimiento reducido; hay una nueva sin él.
+- **Contacto ya no depende de tener un programa de correo.** «Enviar email» es un enlace real y al
+  lado se puede copiar la dirección, con confirmación.
+- **En el tema claro se oscurecen los iconos de marcas claras** (React, Tailwind CSS, Vitest…).
 - **Los iconos de Express, GitHub y TanStack Query no se veían en el tema claro**: su color de marca
   es casi blanco. Ahora usan el gris del texto, solo en ese tema.
 - **El botón «Ver» de los proyectos incluye su texto visible en el nombre accesible** (WCAG

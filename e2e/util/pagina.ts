@@ -1,15 +1,6 @@
 import type { Page } from "@playwright/test";
 
-export const SECCIONES = [
-  "home",
-  "about",
-  "projects",
-  "experience",
-  "skills",
-  "education",
-  "certificates",
-  "contact",
-] as const;
+export const SECCIONES = ["home", "about", "projects", "experience", "skills", "education", "contact"] as const;
 
 /** Las secciones que sí tienen entrada en el nav (`Navbar.tsx: navItems`). */
 export const SECCIONES_CON_ENLACE = SECCIONES.filter((id) => id !== "home");

@@ -56,6 +56,34 @@ test.describe("Menú móvil", () => {
     await expect(page.locator(MENU)).toBeHidden();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
+
+  /* Sin movimiento reducido A PROPÓSITO: toda la suite corre con él, y así
+     el fallo no se veía. Al animar `height` hasta 0, Framer Motion llamaba a
+     `scrollTo` y cancelaba el desplazamiento suave: el menú se cerraba y la
+     página se quedaba arriba. Estuvo en producción. */
+  for (const id of ["projects", "contact"]) {
+    test(`pulsar un enlace lleva de verdad a #${id}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto("/");
+
+      await page.getByRole("button", { name: TOGGLE }).click();
+      await expect(page.locator(MENU)).toBeVisible();
+      /* Esperar a que termine de abrirse, como haría una persona. Pulsando a
+         media animación el fallo no ocurre y esta prueba daba un falso verde:
+         lo destapó volver a poner el código roto. */
+      await page.waitForTimeout(500);
+      await page.locator(`${MENU} a[href="#${id}"]`).click();
+
+      /* 300 px y no 65: Contacto es la última sección y la página se acaba
+         antes de que su borde llegue a la barra. */
+      await expect
+        .poll(() => page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top)), {
+          message: "el menú se cerró pero la página no llegó a la sección",
+          timeout: 10_000,
+        })
+        .toBeLessThan(300);
+    });
+  }
 });
 
 test.describe("Skip link", () => {

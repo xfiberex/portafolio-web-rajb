@@ -21,8 +21,9 @@ test("T3-08: ninguna tarjeta destacada deja más de 120 px bajo los tags", async
   const huecos = await page.evaluate(() =>
     [...document.querySelectorAll("#projects article")].slice(0, 3).map((a) => {
       const tags = a.querySelector("ul[aria-label]")!.getBoundingClientRect().bottom;
-      const enlaces = a.querySelector(".mt-auto")!.getBoundingClientRect().top;
-      return Math.round(enlaces - tags);
+      // Hasta el borde interior de la tarjeta: los enlaces ya no van al pie.
+      const caja = a.querySelector("h4")!.parentElement!;
+      return Math.round(caja.getBoundingClientRect().bottom - parseFloat(getComputedStyle(caja).paddingBottom) - tags);
     }),
   );
   for (const h of huecos) expect(h, `huecos: ${huecos.join(" / ")} px`).toBeLessThanOrEqual(120);
@@ -50,9 +51,9 @@ for (const width of [320, 375, 640, 1440]) {
     // Si cambian en Hero.tsx sin cambiar aquí, esta lista queda obsoleta y
     // la prueba deja de medir la frase más larga real: mantener en sincronía.
     const ROLES = [
+      "Dos años en operaciones de TI bancarias",
       "Desarrollador Web Full-Stack",
       ".NET y PERN de principio a fin",
-      "Dos años en operaciones de TI bancarias",
     ];
     const r = await page.evaluate((roles) => {
       const c = document.querySelector('[data-testid="hero-rol"]')!;
@@ -69,7 +70,7 @@ for (const width of [320, 375, 640, 1440]) {
   });
 }
 
-test("T3-11: Certificados es una sola tarjeta con una fila por curso", async ({ page }) => {
+test("T3-11: los cursos son una sola lista, sin una tarjeta por curso", async ({ page }) => {
   await irA(page, 1440);
   const r = await page.evaluate(() => {
     const s = document.querySelector("#certificates")!;

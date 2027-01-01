@@ -8,7 +8,7 @@ import useHidratado from "../hooks/useHidratado";
 
 const MENU_ID = "menu-principal";
 
-const sections = ["home", "about", "projects", "experience", "skills", "education", "certificates", "contact"];
+const sections = ["home", "about", "projects", "experience", "skills", "education", "contact"];
 
 const navItems = [
   { id: "about", label: "Sobre mí" },
@@ -16,7 +16,6 @@ const navItems = [
   { id: "experience", label: "Experiencia" },
   { id: "skills", label: "Competencias" },
   { id: "education", label: "Educación" },
-  { id: "certificates", label: "Certificados" },
   { id: "contact", label: "Contacto" },
 ];
 
@@ -148,14 +147,19 @@ const Navbar = () => {
             el alto del header, así que no desplaza las secciones. Eso es lo
             que permite usar anchors nativos (antes hacía falta un
             setTimeout de 100ms + scrollTo manual para compensar el salto).
+
+            Se anima `clipPath` y NO `height`: para pasar de `auto` a 0, Framer
+            Motion mide el elemento y restaura el scroll con `scrollTo`, y eso
+            cancela el desplazamiento suave del enlace recién pulsado. El menú
+            se cerraba y la página no se movía.
           */
           <motion.div
             id={MENU_ID}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0, transition: { duration: 0.15 } }}
+            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)", transition: { duration: 0.15 } }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-background lg:hidden"
+            className="absolute inset-x-0 top-full border-b border-border bg-background lg:hidden"
           >
             <ul className="px-gutter py-3">
               {navItems.map((item) => {

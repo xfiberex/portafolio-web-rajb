@@ -29,6 +29,7 @@ dist-ssr
 .agents
 .claude
 .codegraph
+.impeccable
 skills-lock.json
 
 # Playwright

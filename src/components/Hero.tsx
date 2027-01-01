@@ -12,10 +12,12 @@ import Section from "./ui/Section";
 const socialIconClass =
   "inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong text-muted hover:border-primary/50 hover:bg-surface-hover hover:text-foreground";
 
+/** La primera es la que ve todo el mundo: la animación empieza por ella y, con
+    movimiento reducido, es la única que se muestra. */
 const ROLES = [
+  "Dos años en operaciones de TI bancarias",
   "Desarrollador Web Full-Stack",
   ".NET y PERN de principio a fin",
-  "Dos años en operaciones de TI bancarias",
 ] as const;
 
 /** react-type-animation intercala la pausa en ms detrás de cada frase. */
@@ -29,7 +31,7 @@ const Hero = () => {
   return (
     <Section id="home" divider={false}>
       <motion.div variants={staggerContainer} initial="hidden" animate="visible">
-        <motion.p variants={fadeUpVariant} className="text-sm font-semibold tracking-widest text-primary uppercase">
+        <motion.p variants={fadeUpVariant} className="text-lg font-medium text-muted">
           Hola, soy
         </motion.p>
 
@@ -42,7 +44,7 @@ const Hero = () => {
           tiene por qué hacerse esperar. El resto del Hero sigue entrando
           en cascada a su alrededor.
         */}
-        <h1 className="mt-3 text-6xl font-bold text-foreground">Ricky Angel Jiménez Bueno</h1>
+        <h1 className="mt-2 text-6xl font-bold text-foreground">Ricky Angel Jiménez Bueno</h1>
 
         <div className="mt-6 max-w-3xl text-lg text-muted sm:text-xl">
           {/*
@@ -89,7 +91,7 @@ const Hero = () => {
         <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap items-center gap-4">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary-strong px-6 py-3 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary-strong-hover"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary-strong px-6 text-sm font-medium text-primary-foreground hover:bg-primary-strong-hover"
           >
             Ver proyectos
             <ArrowRight size={16} aria-hidden="true" />
@@ -97,7 +99,7 @@ const Hero = () => {
 
           <a
             href="#contact"
-            className="inline-flex items-center rounded-lg border border-border-strong px-6 py-3 text-sm font-medium text-foreground hover:border-primary/50 hover:bg-surface-hover"
+            className="inline-flex h-11 items-center rounded-lg border border-border-strong px-6 text-sm font-medium text-foreground hover:border-primary/50 hover:bg-surface-hover"
           >
             Contactar
           </a>

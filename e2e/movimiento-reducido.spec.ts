@@ -12,7 +12,7 @@ import { expect, test } from "@playwright/test";
  * Playwright sí la emula de verdad.
  */
 
-const ROL_ESTATICO = "Desarrollador Web Full-Stack";
+const ROL_ESTATICO = "Dos años en operaciones de TI bancarias";
 const ROL = '[data-testid="hero-rol"]';
 
 /** Muestrea el texto durante `ms` y devuelve los valores distintos vistos. */

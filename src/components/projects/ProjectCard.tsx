@@ -1,5 +1,6 @@
 import type { SyntheticEvent } from "react";
 import { motion } from "framer-motion/async";
+import { Maximize2 } from "lucide-react";
 import type { Project } from "../../types";
 import { cardLift, fadeUpVariant } from "../../lib/animations";
 import { placeholderImage, toAssetUrl } from "../../lib/assets";
@@ -20,37 +21,35 @@ const handleImageError = (event: SyntheticEvent<HTMLImageElement>) => {
   img.src = placeholderImage;
 };
 
+/**
+ * La captura es el botón que la amplía. El foco va hacia dentro (`-4px`)
+ * porque la tarjeta recorta lo que sobresale y el anillo no se veía.
+ */
+const previewButtonClass = "group/captura block w-full cursor-zoom-in focus-visible:-outline-offset-4!";
+
+/** Siempre visible, no solo al pasar el ratón: en táctil no hay hover. */
+const ZoomBadge = () => (
+  <span
+    className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-background/85 text-foreground transition-colors group-hover/captura:text-primary group-focus-visible/captura:border-transparent group-focus-visible/captura:bg-primary-strong group-focus-visible/captura:text-primary-foreground"
+    aria-hidden="true"
+  >
+    <Maximize2 size={16} />
+  </span>
+);
+
 const cardClass =
   "group relative rounded-card border border-border bg-surface shadow-lg transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-xl hover:shadow-primary/10";
 
-/**
- * Tope de features en la grilla de destacados (T3-08). Las tres tarjetas
- * miden lo mismo, así que la que más features tiene fijaba el alto de las
- * otras dos y les dejaba 130 px vacíos bajo los tags. Con 4 el hueco más
- * grande queda en ~50 px. La lista completa sigue en el layout `row` y,
- * sobre todo, en el repositorio, que es lo que dice la línea de cierre.
- */
-const MAX_FEATURES_DESTACADAS = 4;
-
-const FeatureList = ({ project, max }: { project: Project; max?: number }) => {
-  const features = project.features ?? [];
-  if (!features.length) return null;
-
-  const visibles = max ? features.slice(0, max) : features;
-  const ocultas = features.length - visibles.length;
-
-  return (
-    <ul className="mt-5 space-y-2.5">
-      {visibles.map((feature) => (
-        <li key={feature} className="flex items-start gap-2.5 text-sm text-subtle">
-          <span className="mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" aria-hidden="true" />
-          <span className="leading-relaxed">{feature}</span>
-        </li>
-      ))}
-      {ocultas > 0 && <li className="pl-4 text-xs text-subtle">+{ocultas} más en el repositorio</li>}
-    </ul>
-  );
-};
+const FeatureList = ({ features }: { features: string[] }) => (
+  <ul className="mt-5 space-y-2.5">
+    {features.map((feature) => (
+      <li key={feature} className="flex items-start gap-2.5 text-sm text-subtle">
+        <span className="mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" aria-hidden="true" />
+        <span className="leading-relaxed">{feature}</span>
+      </li>
+    ))}
+  </ul>
+);
 
 /**
  * h4 porque cada grupo de proyectos ya aporta su propio h3.
@@ -69,7 +68,9 @@ const Heading = ({ project, alinear = false }: { project: Project; alinear?: boo
       {project.title}
     </h4>
     {project.subtitle && (
-      <p className="mt-1.5 text-xs font-semibold tracking-wide text-primary uppercase">{project.subtitle}</p>
+      <p className="mt-1.5 text-xs font-semibold tracking-wide text-balance text-primary uppercase">
+        {project.subtitle}
+      </p>
     )}
   </>
 );
@@ -90,10 +91,17 @@ const ProjectCard = ({ project, layout = "featured", onPreview }: ProjectCardPro
   if (layout === "row") {
     return (
       <motion.article variants={fadeUpVariant} className={`${cardClass} p-6`}>
-        <div className="flex items-start gap-6">
+        {/* Rejilla y no dos columnas flex: en móvil los botones van al final, y
+            desde `sm` bajo la foto, sin repetirlos en el HTML. */}
+        <div className="grid gap-x-6 gap-y-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-y-3">
           {project.image && (
-            <div className="hidden w-52 flex-shrink-0 overflow-hidden rounded-xl border border-border bg-surface-hover sm:block">
-              <div className="aspect-video w-full">
+            <div className="hidden overflow-hidden rounded-xl border border-border bg-surface-hover sm:block">
+              <button
+                type="button"
+                onClick={preview}
+                aria-label={`Ver imagen ampliada de ${project.title}`}
+                className={`${previewButtonClass} relative aspect-video`}
+              >
                 <img
                   src={imageSrc}
                   alt={`Captura de ${project.title}`}
@@ -102,16 +110,20 @@ const ProjectCard = ({ project, layout = "featured", onPreview }: ProjectCardPro
                   onError={handleImageError}
                   className="h-full w-full object-cover"
                 />
-              </div>
+                <ZoomBadge />
+              </button>
             </div>
           )}
 
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 sm:col-start-2 sm:row-span-2 sm:row-start-1">
             <Heading project={project} />
-            <p className="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
-            <FeatureList project={project} />
+            <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{project.description}</p>
+            <FeatureList features={project.features} />
             <TechTags tags={project.tags} className="mt-5" />
-            <ProjectLinks project={project} onPreview={preview} />
+          </div>
+
+          <div className="sm:col-start-1 sm:row-start-2">
+            <ProjectLinks project={project} variante="columna" onPreview={preview} />
           </div>
         </div>
       </motion.article>
@@ -125,7 +137,12 @@ const ProjectCard = ({ project, layout = "featured", onPreview }: ProjectCardPro
       className={`${cardClass} flex flex-col overflow-hidden`}
     >
       {project.image && (
-        <div className="relative aspect-video w-full overflow-hidden">
+        <button
+          type="button"
+          onClick={preview}
+          aria-label={`Ver imagen ampliada de ${project.title}`}
+          className={`${previewButtonClass} relative aspect-video overflow-hidden`}
+        >
           <img
             src={imageSrc}
             alt={`Captura de ${project.title}`}
@@ -134,23 +151,22 @@ const ProjectCard = ({ project, layout = "featured", onPreview }: ProjectCardPro
             onError={handleImageError}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div
+          <span
             className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"
             aria-hidden="true"
           />
-        </div>
+          <ZoomBadge />
+        </button>
       )}
 
       <div className="flex flex-1 flex-col p-6">
         <Heading project={project} alinear />
-        <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">{project.description}</p>
-        <FeatureList project={project} max={MAX_FEATURES_DESTACADAS} />
+        <p className="mt-4 text-sm leading-relaxed text-pretty text-muted">{project.description}</p>
+        <FeatureList features={project.features} />
         <TechTags tags={project.tags} className="mt-5" />
-        {/* mt-auto alinea la fila de enlaces entre tarjetas de distinto alto */}
-        <div className="mt-auto">
-          <ProjectLinks project={project} onPreview={preview} />
-        </div>
       </div>
+
+      <ProjectLinks project={project} variante="captura" />
     </motion.article>
   );
 };

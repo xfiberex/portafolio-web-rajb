@@ -5,7 +5,6 @@ import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
-import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
 
 function App() {
@@ -17,7 +16,6 @@ function App() {
       <Experience />
       <Skills />
       <Education />
-      <Certificates />
       <Contact />
     </Layout>
   );

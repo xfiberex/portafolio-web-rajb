@@ -23,9 +23,9 @@ meses después, o desde otro equipo y otra sesión de chat, sin perder nada de l
 | **Stack** | React 19.3 · TypeScript 6.0 · Vite 8.4 · Tailwind CSS 4.3 · Framer Motion 15.1 |
 | **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 8 y ESLint 10); `npm run lighthouse` pide ≥ 22.19 |
 | **Despliegue** | Netlify, build `npm run build`, publica `dist/` |
-| **Nº de pruebas** | **87** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
-| **Build medido** | 398.54 kB JS inicial (133.91 kB gzip) · 34.87 kB CSS (7.22 kB gzip) · el `layout` de Framer Motion va aparte (11.78 kB gzip) |
-| **Imágenes publicadas** | 288 kB (5 capturas WebP + la tarjeta social). Antes: 1.68 MB |
+| **Nº de pruebas** | **79** unitarios (Vitest) + **48** e2e + **6** snapshots visuales (Playwright). Todos en CI |
+| **Build medido** | 403.70 kB JS inicial (136.64 kB gzip) · 35.70 kB CSS (7.43 kB gzip) · el `layout` de Framer Motion va aparte (11.78 kB gzip) |
+| **Imágenes publicadas** | 283 kB (5 capturas WebP + la tarjeta social). Antes: 1.68 MB |
 | **Peticiones a terceros** | **0.** La fuente se auto-hospeda desde 2026-09-08 |
 | **Planificación** | [ROADMAP.md](ROADMAP.md) — 2 tareas abiertas (T4-01 y T4-06) |
 | **Tareas cerradas** | [HISTORY.md](HISTORY.md) — 59, con su nota de cierre |
@@ -37,7 +37,7 @@ meses después, o desde otro equipo y otra sesión de chat, sin perder nada de l
 ## Qué es
 
 Portafolio personal de una sola página: presentación, trayectoria, proyectos, competencias,
-educación, certificados y contacto. Es un **sitio estático puro**, renderizado en el cliente y
+educación y contacto. Es un **sitio estático puro**, renderizado en el cliente y
 servido desde Netlify.
 
 Lo que **deliberadamente no hace**, y conviene no proponerlo como si faltara:
@@ -92,7 +92,7 @@ portafolio-web-rajb/
 │   │   ├── Layout.tsx          Estructura global: skip link, gradiente, navbar, main, footer.
 │   │   ├── Navbar.tsx          Navegación sticky, menú móvil y scrollspy.
 │   │   ├── Hero.tsx            Portada. El texto animado usa react-type-animation.
-│   │   ├── About/Experience/Skills/Education/Certificates/Contact.tsx
+│   │   ├── About/Experience/Skills/Education/Contact.tsx
 │   │   │                       Una sección cada uno; leen su archivo de src/data/.
 │   │   ├── Footer.tsx
 │   │   ├── TechIcon.tsx        74 líneas, solo pinta. Los datos están en
@@ -101,7 +101,7 @@ portafolio-web-rajb/
 │   │   │                       lo más frágil del proyecto; la cubre un test de tabla.
 │   │   ├── projects/
 │   │   │   ├── ProjectCard.tsx    Dos disposiciones: "featured" (grilla) y "row" (lista).
-│   │   │   └── ProjectLinks.tsx   Fila de acciones: repo, ampliar, frontend, backend, demo.
+│   │   │   └── ProjectLinks.tsx   Fila de acciones: código (uno o dos repos) y demo.
 │   │   └── ui/
 │   │       ├── Section.tsx        Único responsable del ritmo vertical, el ancho de
 │   │       │                      contenedor y el scroll-margin-top del navbar sticky.
@@ -161,6 +161,9 @@ Lo que la sesión del 2026-09-10 dejó aprendido y conviene no olvidar:
   el `dist/` anterior. Al validar por mutación, comprobar primero que el build pasó.
 - **Playwright arranca en `colorScheme: "light"` por defecto.** Está fijado a `dark` en
   `playwright.config.ts`; las pruebas que necesitan el claro lo piden con `emulateMedia`.
+- **No animar `height: auto` en el menú móvil** (`Navbar.tsx`). Framer Motion mide el elemento y
+  restaura el scroll con `scrollTo`, lo que cancela el salto al enlace pulsado. Va con `clipPath`.
+  Estuvo roto en producción: toda la suite corre con movimiento reducido, donde no pasa.
 - **La cinta de Competencias lleva la lista dos veces** (`Skills.tsx`). El `-50%` de la animación
   solo cierra el bucle si cada vuelta mide justo la mitad: el `pr-12` final tiene que ser igual al
   `gap-12`. El botón de pausa lo exige WCAG 2.2.2, y con movimiento reducido la cinta se para, se
@@ -921,7 +924,7 @@ icono sin sacarlo de la lista, falla igual que si añade un tag sin icono.
 | `npm run lint` | ESLint sobre 53 archivos | — |
 | `npm run format:check` | Prettier sobre 63 archivos. Falla si algo esta sin formatear | Corre en CI tras el lint |
 | `npm run format` | Aplica el formato | Los `.md` quedan fuera (`.prettierignore`) |
-| `npm test` | 87 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
+| `npm test` | 79 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
 | `npm run test:e2e` | 43 tests de extremo a extremo (Playwright) sobre el build | Chromium instalado |
 | `npm run test:visual` | 6 snapshots del pliegue (2 temas x 3 anchos), sin tolerancia | Lineas base por plataforma |
 | `npm run lighthouse` | Presupuestos de rendimiento | Chrome instalado |

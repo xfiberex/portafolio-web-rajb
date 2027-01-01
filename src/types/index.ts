@@ -5,6 +5,7 @@ export interface Project {
   subtitle: string;
   description: string;
   image: string;
+  /** Tres, con la más fuerte primero: la tarjeta las enseña todas, sin recortar. */
   features: string[];
   tags: string[];
   github?: string;

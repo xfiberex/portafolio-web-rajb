@@ -47,7 +47,7 @@ export const fadeUpVariant: Variants = {
  *
  * Tenía un `opacity: 0 → 1` que era un doble fundido: los nueve sitios que
  * usan este contenedor tienen hijos con su propio fundido (`fadeUpVariant`,
- * `scaleUpVariant`, `slideLeftVariant`), así que la opacidad del padre se
+ * `slideLeftVariant`), así que la opacidad del padre se
  * multiplicaba con la del hijo sin aportar nada visible.
  *
  * Y sí costaba: el LCP se registra cuando **termina** la animación de
@@ -60,16 +60,6 @@ export const staggerContainer: Variants = {
       staggerChildren: 0.08,
       delayChildren: 0.05,
     },
-  },
-};
-
-/** Scale up suave — iconos, badges y tarjetas en grilla */
-export const scaleUpVariant: Variants = {
-  hidden: { opacity: 0, scale: 0.94 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.4, ease: EASE_OUT_EXPO },
   },
 };
 

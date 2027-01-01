@@ -29,5 +29,5 @@ export const skills: Skill[] = [
     category: "Arquitectura",
     items: ["Arquitectura en capas", "Principios SOLID", "Decisiones técnicas (ADRs)", "Swagger / OpenAPI"],
   },
-  { category: "También", items: ["WinUI 3", "WinForms", "GitHub Actions", "Claude Code"] },
+  { category: "Escritorio y herramientas", items: ["WinUI 3", "WinForms", "GitHub Actions", "Claude Code"] },
 ];

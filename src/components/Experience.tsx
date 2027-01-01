@@ -7,7 +7,7 @@ import SectionHeader from "./ui/SectionHeader";
 
 const Experience = () => (
   <Section id="experience">
-    <SectionHeader title="Experiencia" subtitle="Mi trayectoria profesional" />
+    <SectionHeader title="Experiencia" />
 
     <motion.div
       variants={staggerContainer}

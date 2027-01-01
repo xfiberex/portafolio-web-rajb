@@ -259,6 +259,9 @@ h3 {
 [data-theme="light"] .icono-casi-blanco {
   color: var(--color-muted) !important;
 }
+[data-theme="light"] .icono-claro {
+  filter: brightness(0.6);
+}
 
 /* ─── Foco visible ────────────────────────────────────────── */
 a:focus-visible,

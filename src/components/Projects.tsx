@@ -29,7 +29,7 @@ const Projects = () => {
 
   return (
     <Section id="projects">
-      <SectionHeader title="Proyectos" subtitle="Una selección de mis trabajos personales más destacados" />
+      <SectionHeader title="Proyectos" subtitle="Todos tienen el código publicado en GitHub" />
 
       <h3 className={groupLabelClass}>Destacados</h3>
       <motion.div

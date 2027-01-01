@@ -8,9 +8,9 @@ const Footer = () => (
   <footer className="border-t border-border py-8">
     <div className="mx-auto max-w-6xl px-gutter">
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="flex items-center gap-1.5 text-sm text-subtle">
+        <p className="text-center text-sm text-balance text-subtle sm:text-left">
           © {new Date().getFullYear()} Ricky Jiménez. Hecho con{" "}
-          <Heart size={14} className="fill-red-500 text-red-500" aria-hidden="true" />
+          <Heart size={14} className="inline fill-red-500 align-[-0.125em] text-red-500" aria-hidden="true" />
           <span className="sr-only">amor</span> desde República Dominicana
         </p>
 
