@@ -7,12 +7,10 @@ export const experience: Experience[] = [
     location: "Santo Domingo, Distrito Nacional",
     period: "Noviembre 2024 - Presente",
     achievements: [
-      "Ejecución y supervisión de cierres bancarios: procesos por lotes en ventana nocturna, con verificación de resultados y reproceso ante fallos.",
-      "Monitoreo proactivo de sistemas y seguimiento de métricas de rendimiento.",
-      "Gestión y escalamiento de incidentes en operación continua, con comunicación a las áreas afectadas y registro del seguimiento.",
-      "Automatización de procesos operativos repetitivos.",
-      "Documentación técnica de procedimientos y análisis posterior de incidentes.",
-      "Registro y mejora continua de procesos del área.",
+      "Ejecuto y superviso los cierres bancarios: procesos por lotes nocturnos, verificación de resultados y reproceso ante fallos.",
+      "Monitoreo los sistemas en producción y doy la primera respuesta ante incidentes.",
+      "Escalo incidentes, informo a las áreas afectadas y registro el seguimiento.",
+      "Documento procedimientos y participo en el análisis posterior de incidentes.",
     ],
   },
   {
