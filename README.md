@@ -232,7 +232,7 @@ portafolio-web/
 │   ├── responsive.spec.ts          Cero scroll horizontal a 320/360/768/1280/1440
 │   ├── movimiento-reducido.spec.ts `prefers-reduced-motion` en los dos sentidos
 │   ├── tema.spec.ts                Tema: preferencia del sistema, persistencia, sin destello
-│   ├── pulido.spec.ts              Medidas congeladas de T3-08…T3-12 (huecos, alineación)
+│   ├── pulido.spec.ts              Medidas congeladas de T3-08…T3-11 y cinta de Competencias
 │   └── visual.spec.ts              Snapshots del pliegue, 2 temas × 3 anchos
 ├── scripts/
 │   ├── images-to-webp.mjs          Conversión con sharp (npm run images:webp)
@@ -268,7 +268,7 @@ portafolio-web/
 │   │   ├── education.ts
 │   │   ├── experience.ts
 │   │   ├── projects.ts
-│   │   ├── skills.ts               Con `formato` y `columna` por categoría (T3-12)
+│   │   ├── skills.ts               `tecnologias` (la cinta) y `skills` (las listas)
 │   │   └── tech-icons.ts           Colores de marca y rutas SVG
 │   ├── hooks/
 │   │   ├── useHidratado.ts         false en el prerender y al hidratar; true después

@@ -2,11 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { revelarTodaLaPagina } from "./util/pagina";
 
 /**
- * T3-08 a T3-12 — Pulido de interfaz.
+ * T3-08 a T3-11 — Pulido de interfaz, y la cinta de Competencias.
  *
- * Cada prueba congela una medida, no una impresión: las cinco tareas se
+ * Cada prueba congela una medida, no una impresión: las tareas se
  * cerraron midiendo, y lo que las rompería (añadir una feature, alargar un
- * título, cambiar una frase del Hero, meter tecnologías en Competencias)
+ * título, cambiar una frase del Hero)
  * es trabajo rutinario de contenido. Estas pruebas avisan cuando pase.
  */
 
@@ -79,51 +79,56 @@ test("T3-11: Certificados es una sola tarjeta con una fila por curso", async ({ 
   expect(r.filas).toBeGreaterThan(0);
 });
 
-test("T3-12: en escritorio las tres columnas cierran en un rectángulo sin estirar de más", async ({ page }) => {
-  await irA(page, 1440);
-  const r = await page.evaluate(() => {
-    const columnas = [...document.querySelectorAll<HTMLElement>("#skills [data-columna]")];
-    /* El fondo de la ÚLTIMA TARJETA, no del contenedor de columna: la grilla
-       estira los contenedores a la misma altura siempre, así que medirlos
-       daba verde aunque se quitara el `lg:flex-1` que cierra el rectángulo.
-       Lo destapó la prueba de mutación. */
-    const fondos = columnas.map((c) => Math.round(c.lastElementChild!.getBoundingClientRect().bottom));
-    // Cuánto se estira la última tarjeta de cada columna: su alto con y sin flex-grow.
-    const estirado = columnas.map((c) => {
-      const ultima = c.lastElementChild as HTMLElement;
-      const con = ultima.getBoundingClientRect().height;
-      ultima.style.flexGrow = "0";
-      const sin = ultima.getBoundingClientRect().height;
-      ultima.style.flexGrow = "";
-      return Math.round(con - sin);
+test.describe("Competencias: la cinta", () => {
+  const avance = (page: Page) =>
+    page.getByTestId("cinta").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).e);
+
+  test("avanza sola y el botón la para y la reanuda (WCAG 2.2.2)", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    // La sección y no la cinta: Playwright espera a que el elemento esté quieto.
+    await page.locator("#skills").scrollIntoViewIfNeeded();
+
+    const inicio = await avance(page);
+    await expect.poll(() => avance(page), { message: "la cinta no se mueve" }).not.toBe(inicio);
+
+    await page.getByRole("button", { name: "Pausar la cinta" }).click();
+    const reanudar = page.getByRole("button", { name: "Reanudar la cinta" });
+    await expect(reanudar).toBeVisible();
+    // La pausa se aplica en el fotograma siguiente: se mide ya parada.
+    await page.waitForTimeout(150);
+    const parada = await avance(page);
+    await page.waitForTimeout(400);
+    expect(await avance(page), "el botón no detiene la cinta").toBe(parada);
+
+    await reanudar.click();
+    await expect.poll(() => avance(page), { message: "la cinta no se reanuda" }).not.toBe(parada);
+  });
+
+  for (const width of [375, 1440]) {
+    test(`con movimiento reducido está quieta y se ve entera a ${width}px`, async ({ page }) => {
+      await irA(page, width);
+
+      const r = await page.getByTestId("cinta").evaluate((el) => {
+        const marco = el.parentElement!.getBoundingClientRect();
+        const visibles = [...el.querySelectorAll("li")].filter((li) => li.getClientRects().length > 0);
+        return {
+          animacion: getComputedStyle(el).animationName,
+          nombres: visibles.map((li) => li.textContent!.trim()),
+          cortados: visibles
+            .filter((li) => {
+              const c = li.getBoundingClientRect();
+              return c.left < marco.left - 1 || c.right > marco.right + 1;
+            })
+            .map((li) => li.textContent!.trim()),
+        };
+      });
+
+      expect(r.animacion).toBe("none");
+      expect(r.cortados, "se cortan sin forma de verlas: la cinta ya no avanza").toEqual([]);
+      expect(r.nombres.length, "no se ve ninguna tecnología").toBeGreaterThan(0);
+      expect(new Set(r.nombres).size, "la copia de la cinta sigue visible").toBe(r.nombres.length);
+      await expect(page.getByRole("button", { name: /la cinta/ })).toHaveCount(0);
     });
-    return { n: columnas.length, fondos, estirado };
-  });
-  expect(r.n).toBe(3);
-  expect(Math.max(...r.fondos) - Math.min(...r.fondos), `fondos: ${r.fondos.join(" / ")}`).toBeLessThanOrEqual(1);
-  /* 60 px de margen sobre los 17 medidos al cerrar la tarea. Si falla, no es
-     un fallo de código: el contenido cambió y el reparto de `columna` en
-     src/data/skills.ts ya no es el mejor. Recalcularlo (ver HISTORY T3-12). */
-  for (const e of r.estirado)
-    expect(e, `estiramiento por columna: ${r.estirado.join(" / ")} px`).toBeLessThanOrEqual(60);
-});
-
-test("T3-12: en móvil las categorías se leen en el orden de los datos", async ({ page }) => {
-  await irA(page, 375);
-  const orden = await page.evaluate(() =>
-    [...document.querySelectorAll("#skills h3")]
-      .map((h) => ({ t: h.textContent!.trim(), y: h.getBoundingClientRect().top }))
-      .sort((a, b) => a.y - b.y)
-      .map((x) => x.t),
-  );
-  expect(orden.slice(0, 3)).toEqual(["Frontend", "Backend", "Bases de datos & ORMs"]);
-});
-
-test("T3-12: Principios no usa pills de tecnología", async ({ page }) => {
-  await irA(page, 1440);
-  const pills = await page.evaluate(() => {
-    const h = [...document.querySelectorAll("#skills h3")].find((x) => x.textContent!.trim() === "Principios")!;
-    return h.parentElement!.querySelectorAll("li.border").length;
-  });
-  expect(pills).toBe(0);
+  }
 });

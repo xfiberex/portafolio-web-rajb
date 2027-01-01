@@ -166,6 +166,17 @@
 
   /* ─── Easing ───────────────────────────────────────────── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ─── Cinta de Competencias ──────────────────────────────
+     Lleva la lista dos veces seguidas: al recorrer la mitad, la copia
+     ocupa el sitio de la original y el bucle no se nota. */
+  --animate-cinta: cinta 50s linear infinite;
+
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* ─── Inter auto-hospedada (T2-04) ────────────────────────────
@@ -241,6 +252,12 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+}
+
+/* Marcas casi blancas en el tema claro. `!important` porque el color de
+   marca va en línea (ver TechIcon.tsx). */
+[data-theme="light"] .icono-casi-blanco {
+  color: var(--color-muted) !important;
 }
 
 /* ─── Foco visible ────────────────────────────────────────── */

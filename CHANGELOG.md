@@ -28,6 +28,10 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md); las tareas cerradas, en
   marca unos 905, así que el límite anterior ya no avisaba de nada.
 - **Las acciones de GitHub de `ci.yml` pasan a la v7**, que usa Node 24.
 - **Las tareas cerradas del ROADMAP se mueven a [HISTORY.md](HISTORY.md)**, sin cambiar sus IDs.
+- **Competencias pasa de ocho tarjetas a una cinta en movimiento** con las 14 tecnologías, y cuatro
+  listas fijas debajo. Ninguna se repite y la sección ocupa menos. Tiene botón de pausa y, con
+  movimiento reducido, se queda quieta y completa. Salen JavaScript, HTML5, CSS3, POO, APIs REST,
+  Git, Visual Studio, VS Code y Postman.
 - **Competencias reducidas a lo principal**, para que se lea antes el perfil .NET y PERN. Salen,
   entre otras, Next.js, Zustand, Zod, Bootstrap, ADO.NET, WPF y Supertest; entran JavaScript y
   GitHub Actions. Se recalcula el reparto en columnas.
@@ -197,6 +201,8 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md); las tareas cerradas, en
 
 ### Corregido
 
+- **Los iconos de Express, GitHub y TanStack Query no se veían en el tema claro**: su color de marca
+  es casi blanco. Ahora usan el gris del texto, solo en ese tema.
 - **El botón «Ver» de los proyectos incluye su texto visible en el nombre accesible** (WCAG
   2.5.3): pasa de «Ampliar imagen de…» a «Ver imagen ampliada de…», para que el control por voz
   lo encuentre. Lo detectó axe 4.14.

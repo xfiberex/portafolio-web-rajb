@@ -1,6 +1,9 @@
 import { FALLBACK_PATH, ICON_PATHS } from "../data/tech-icons";
 import { pickColor, pickIconKey } from "../lib/tech-icons";
 
+/** Marcas casi blancas (Express, GitHub, TanStack Query…): sobre el tema claro no se ven. */
+const CASI_BLANCOS = new Set(["#E5E7EB", "#E6EDF3", "#ECE8D1"]);
+
 /**
  * TechIcon Component
  * ─────────────────────────────────────────────────────────────
@@ -45,6 +48,7 @@ export default function TechIcon({
 }: TechIconProps) {
   const px = typeof size === "number" ? size : undefined;
   const clave = pickIconKey(name);
+  const color = pickColor(name);
   const glifo = <path d={clave ? ICON_PATHS[clave] : FALLBACK_PATH} />;
 
   const contenido = (
@@ -54,8 +58,8 @@ export default function TechIcon({
       {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": title || name })}
       width={px}
       height={px}
-      className={className}
-      style={{ color: pickColor(name) }}
+      className={CASI_BLANCOS.has(color) ? `${className} icono-casi-blanco` : className}
+      style={{ color }}
       fill="currentColor"
     >
       {withBg && <circle cx="12" cy="12" r="11" fill="currentColor" fillOpacity="0.1" />}

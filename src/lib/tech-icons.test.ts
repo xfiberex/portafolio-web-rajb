@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pickColor, pickIconKey } from "./tech-icons";
 import { ICON_PATHS } from "../data/tech-icons";
 import { projects } from "../data/projects";
-import { skills } from "../data/skills";
+import { skills, tecnologias } from "../data/skills";
 
 /**
  * Test de tabla sobre la resolución de iconos.
@@ -20,6 +20,7 @@ import { skills } from "../data/skills";
 const todosLosTags = (): string[] => {
   const tags = new Set<string>();
   projects.forEach((p) => p.tags?.forEach((t) => tags.add(t)));
+  tecnologias.forEach((t) => tags.add(t));
   skills.forEach((s) => s.items.forEach((t) => tags.add(t)));
   return [...tags].sort();
 };
@@ -41,7 +42,7 @@ const SIN_LOGOTIPO_POR_DISENO = [
   "Control de acceso por rol",
   "OAuth 2.0 con PKCE",
   "Rate limiting",
-  "Registro de decisiones técnicas (ADRs)",
+  "Decisiones técnicas (ADRs)",
   // (b) productos sin marca disponible en simple-icons
   "Playwright (E2E)",
 ];
@@ -186,6 +187,15 @@ const ICONOS_EN_RESERVA = [
   "SWR",
   "Zod",
   "Zustand",
+  "CSS3",
+  "Diseño de APIs REST",
+  "Git",
+  "HTML5",
+  "JavaScript",
+  "Postman",
+  "Programación Orientada a Objetos (POO)",
+  "VS Code",
+  "Visual Studio",
 ];
 
 describe("inventario de iconos (T3-15)", () => {

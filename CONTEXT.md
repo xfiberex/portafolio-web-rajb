@@ -23,8 +23,8 @@ meses después, o desde otro equipo y otra sesión de chat, sin perder nada de l
 | **Stack** | React 19.3 · TypeScript 6.0 · Vite 8.4 · Tailwind CSS 4.3 · Framer Motion 15.1 |
 | **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 8 y ESLint 10); `npm run lighthouse` pide ≥ 22.19 |
 | **Despliegue** | Netlify, build `npm run build`, publica `dist/` |
-| **Nº de pruebas** | **95** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
-| **Build medido** | 399.24 kB JS inicial (134.03 kB gzip) · 35.16 kB CSS (7.19 kB gzip) · el `layout` de Framer Motion va aparte (11.79 kB gzip) |
+| **Nº de pruebas** | **87** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
+| **Build medido** | 398.54 kB JS inicial (133.91 kB gzip) · 34.87 kB CSS (7.22 kB gzip) · el `layout` de Framer Motion va aparte (11.78 kB gzip) |
 | **Imágenes publicadas** | 288 kB (5 capturas WebP + la tarjeta social). Antes: 1.68 MB |
 | **Peticiones a terceros** | **0.** La fuente se auto-hospeda desde 2026-09-08 |
 | **Planificación** | [ROADMAP.md](ROADMAP.md) — 2 tareas abiertas (T4-01 y T4-06) |
@@ -107,7 +107,7 @@ portafolio-web-rajb/
 │   │       │                      contenedor y el scroll-margin-top del navbar sticky.
 │   │       ├── SectionHeader.tsx  h2 + subtítulo, con tamaños únicos para todas las secciones.
 │   │       ├── SkipLink.tsx       Salta los 8 enlaces del nav. Invisible hasta recibir foco.
-│   │       ├── TechTags.tsx       Lista de tecnologías, compartida por proyectos y competencias.
+│   │       ├── TechTags.tsx       Lista de tecnologías de las tarjetas de proyecto.
 │   │       ├── iconos-marca.ts    GitHub y LinkedIn: lucide-react 1 retiró los logotipos.
 │   │       ├── Lightbox.tsx       Visor modal con el contrato completo de diálogo.
 │   │       └── ErrorBoundary.tsx   Fallback sin dependencias cuando el árbol React revienta.
@@ -161,10 +161,10 @@ Lo que la sesión del 2026-09-10 dejó aprendido y conviene no olvidar:
   el `dist/` anterior. Al validar por mutación, comprobar primero que el build pasó.
 - **Playwright arranca en `colorScheme: "light"` por defecto.** Está fijado a `dark` en
   `playwright.config.ts`; las pruebas que necesitan el claro lo piden con `emulateMedia`.
-- **El reparto en columnas de Competencias está calculado**, no a ojo (`columna` en
-  `src/data/skills.ts`). Si cambia el contenido y `e2e/pulido.spec.ts` falla por el
-  estiramiento, hay que recalcularlo (procedimiento en HISTORY, T3-12), midiendo los altos
-  **en Windows y en Linux**: el texto parte distinto y puede pasar en uno y fallar en el otro.
+- **La cinta de Competencias lleva la lista dos veces** (`Skills.tsx`). El `-50%` de la animación
+  solo cierra el bucle si cada vuelta mide justo la mitad: el `pr-12` final tiene que ser igual al
+  `gap-12`. El botón de pausa lo exige WCAG 2.2.2, y con movimiento reducido la cinta se para, se
+  oculta la copia y los nombres parten en varias líneas.
 - **Una prueba «flaky» sin causa encontrada: el skip link** (`e2e/navegacion.spec.ts`). Falló
   una vez en CI (el enlace existía pero no recibió el foco tras el primer Tab) y pasó en el
   reintento. En local: 1 fallo en 40 una vez, y después 0 en 500 repeticiones con y sin la
@@ -921,7 +921,7 @@ icono sin sacarlo de la lista, falla igual que si añade un tag sin icono.
 | `npm run lint` | ESLint sobre 53 archivos | — |
 | `npm run format:check` | Prettier sobre 63 archivos. Falla si algo esta sin formatear | Corre en CI tras el lint |
 | `npm run format` | Aplica el formato | Los `.md` quedan fuera (`.prettierignore`) |
-| `npm test` | 95 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
+| `npm test` | 87 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
 | `npm run test:e2e` | 43 tests de extremo a extremo (Playwright) sobre el build | Chromium instalado |
 | `npm run test:visual` | 6 snapshots del pliegue (2 temas x 3 anchos), sin tolerancia | Lineas base por plataforma |
 | `npm run lighthouse` | Presupuestos de rendimiento | Chrome instalado |

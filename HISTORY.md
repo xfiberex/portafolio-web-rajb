@@ -1122,6 +1122,9 @@ criterio de aceptación y su nota de cierre. Para *qué falta* ver [ROADMAP.md](
     dos sistemas** y se eligió el reparto con el peor caso más bajo. Estiramiento a 1440:
     37 / 23 / 0 px en Windows y 37 / 51 / 0 en Linux. A 1024, el máximo baja de 85 a 57 px.
 
+    **Sustituido el 2026-12-31** por una cinta en movimiento: ya no hay tarjetas ni columnas que
+    repartir, así que salen `formato`, `columna` y sus tres pruebas. Ver CONTEXT.
+
 - [x] **[T3-13] Eliminar el código muerto de `ObfuscatedEmail`**
   - **Área:** Refactorización · **Ubicación:** `src/components/ui/ObfuscatedEmail.tsx:11,19-23,36-46` ·
     `src/components/Contact.tsx:43-53`

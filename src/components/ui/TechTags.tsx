@@ -2,40 +2,30 @@ import TechIcon from "../TechIcon";
 
 interface TechTagsProps {
   tags?: string[];
-  /** `sm` para tags de proyecto, `md` para la grilla de competencias. */
-  size?: "sm" | "md";
   className?: string;
   /** Nombre accesible de la lista. */
   label?: string;
 }
 
-const styles = {
-  sm: { item: "gap-1.5 rounded-full px-3 py-1.5 text-xs", icon: "h-3.5 w-3.5" },
-  md: { item: "gap-2 rounded-lg px-3 py-2 text-xs", icon: "h-4 w-4" },
-} as const;
-
 /**
  * TechTags Component
  * ─────────────────────────────────────────────────────────────
- * Lista de tecnologías, compartida por las tarjetas de proyecto y
- * la sección de competencias (antes eran dos markups distintos).
+ * Lista de tecnologías de una tarjeta de proyecto.
  *
  * Sin estados hover a propósito: los tags no son interactivos, y el
  * hover que tenían prometía un click que no existe.
  */
-const TechTags = ({ tags, size = "sm", className = "", label = "Tecnologías" }: TechTagsProps) => {
+const TechTags = ({ tags, className = "", label = "Tecnologías" }: TechTagsProps) => {
   if (!tags?.length) return null;
-
-  const style = styles[size];
 
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`} aria-label={label}>
       {tags.map((tag) => (
         <li
           key={tag}
-          className={`inline-flex items-center border border-border bg-surface font-medium text-muted ${style.item}`}
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted"
         >
-          <TechIcon name={tag} className={style.icon} withBg={false} decorative />
+          <TechIcon name={tag} className="h-3.5 w-3.5" withBg={false} decorative />
           <span>{tag}</span>
         </li>
       ))}
