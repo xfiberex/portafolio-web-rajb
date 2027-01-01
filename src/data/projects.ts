@@ -97,33 +97,6 @@ export const projects: Project[] = [
     github: "https://github.com/xfiberex/SistemaVenta_ASP.NET_CORE_MVC",
   },
   {
-    title: "KiosGo - Sistema de Kiosko de Comida",
-    subtitle: "Next.js 16 · Sistema de punto de venta tipo kiosko para restaurantes",
-    description:
-      "Aplicación web completa que permite a clientes realizar pedidos de forma autónoma desde un kiosko, con panel de administración en tiempo real para gestión de productos y órdenes.",
-    image: "/projects/kiosgo-uno.webp",
-    features: [
-      "Navegación por categorías con carrito de compras (Zustand)",
-      "Panel de administración completo con CRUD de productos",
-      "Gestión de órdenes en tiempo real con SWR y polling automático",
-      "Medidas de seguridad implementadas: CSP, CSRF, rate limiting y validación robusta",
-    ],
-    tags: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS 4",
-      "PostgreSQL",
-      "Prisma 7",
-      "Zustand",
-      "Zod",
-      "Cloudinary",
-      "SWR",
-    ],
-    github: "https://github.com/xfiberex/kiosgo",
-    demo: "https://kiosgo-two.vercel.app",
-  },
-  {
     title: "Portafolio Web — RAJB",
     subtitle: "Sitio personal",
     description:

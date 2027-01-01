@@ -181,6 +181,11 @@ const ICONOS_EN_RESERVA = [
   "MVC",
   "MVVM",
   "Vite",
+  "Cloudinary",
+  "Next.js",
+  "SWR",
+  "Zod",
+  "Zustand",
 ];
 
 describe("inventario de iconos (T3-15)", () => {

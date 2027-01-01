@@ -18,7 +18,6 @@ propio sitio. Contacto: rickyjimenez1820 [at] gmail [dot] com.
 ## Otros proyectos
 
 - [Sistema de Ventas Web](https://github.com/xfiberex/SistemaVenta_ASP.NET_CORE_MVC): ASP.NET Core MVC, arquitectura en capas, SQL Server
-- [KiosGo](https://github.com/xfiberex/kiosgo): Next.js 16, Prisma 7, PostgreSQL, Zustand. Kiosko de pedidos con panel de administración en tiempo real ([demo](https://kiosgo-two.vercel.app))
 - [Este portafolio](https://github.com/xfiberex/portafolio-web-rajb): React, TypeScript, Tailwind CSS
 
 ## Enlaces
