@@ -103,7 +103,7 @@ test("T3-12: en escritorio las tres columnas cierran en un rectángulo sin estir
   expect(Math.max(...r.fondos) - Math.min(...r.fondos), `fondos: ${r.fondos.join(" / ")}`).toBeLessThanOrEqual(1);
   /* 60 px de margen sobre los 17 medidos al cerrar la tarea. Si falla, no es
      un fallo de código: el contenido cambió y el reparto de `columna` en
-     src/data/skills.ts ya no es el mejor. Recalcularlo (ver ROADMAP T3-12). */
+     src/data/skills.ts ya no es el mejor. Recalcularlo (ver HISTORY T3-12). */
   for (const e of r.estirado)
     expect(e, `estiramiento por columna: ${r.estirado.join(" / ")} px`).toBeLessThanOrEqual(60);
 });

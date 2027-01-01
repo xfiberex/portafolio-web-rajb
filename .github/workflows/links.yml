@@ -49,6 +49,7 @@ jobs:
             'src/**/*.tsx'
             README.md
             ROADMAP.md
+            HISTORY.md
             CONTEXT.md
             CHANGELOG.md
             'docs/**/*.md'

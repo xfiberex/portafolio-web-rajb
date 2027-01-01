@@ -6,7 +6,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
 Para saber **por qué** se tomó una decisión, ver [CONTEXT.md](CONTEXT.md).
-Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
+Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md); las tareas cerradas, en [HISTORY.md](HISTORY.md).
 
 > ⚠️ **Reconstrucción aproximada hasta la 2.0.0.** Las versiones de abajo se reconstruyeron a
 > partir del historial de commits el 2026-09-08: las fechas son reales, pero los números de 0.1.0,
@@ -20,6 +20,14 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ### Cambiado
 
+- **Saltos mayores de dependencias:** Vite 8, Framer Motion 15, lucide-react 1 y TypeScript 6. El
+  JS inicial baja de 139 a 134 kB gzip. TypeScript 7 espera a que lo admita `typescript-eslint`.
+- **Los iconos de GitHub y LinkedIn pasan al repositorio**, con el mismo trazo: lucide-react 1
+  retiró los logotipos. El avión de Contacto cambia un poco, por el rediseño de la librería.
+- **Presupuesto de LCP: de 2500 a 1200 ms.** Lighthouse 13 lo calcula de otra forma y el sitio
+  marca unos 905, así que el límite anterior ya no avisaba de nada.
+- **Las acciones de GitHub de `ci.yml` pasan a la v7**, que usa Node 24.
+- **Las tareas cerradas del ROADMAP se mueven a [HISTORY.md](HISTORY.md)**, sin cambiar sus IDs.
 - **Competencias reducidas a lo principal**, para que se lea antes el perfil .NET y PERN. Salen,
   entre otras, Next.js, Zustand, Zod, Bootstrap, ADO.NET, WPF y Supertest; entran JavaScript y
   GitHub Actions. Se recalcula el reparto en columnas.
@@ -28,6 +36,8 @@ Para saber **qué falta**, ver [ROADMAP.md](ROADMAP.md).
 
 ### Eliminado
 
+- **KiosGo**, de «Otros proyectos» y de `llms.txt`, junto con su imagen. La miniatura del
+  propio portafolio, que aún lo mostraba, se vuelve a capturar.
 - **Los dos CV en PDF** y sus enlaces (Hero, `<noscript>`, `llms.txt` y pantalla de error). Cada
   postulación lleva un CV adaptado a la oferta, así que uno genérico público se desactualizaba.
 

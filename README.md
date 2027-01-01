@@ -3,8 +3,8 @@
 Un portafolio web moderno, seguro y responsivo construido con las últimas tecnologías web. Este proyecto presenta mis habilidades, experiencia, proyectos y certificaciones de manera profesional e interactiva, con un enfoque en rendimiento, seguridad y experiencia de usuario.
 
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7.0+-646cff?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0+-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.0+-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.0+-38bdf8?logo=tailwindcss&logoColor=white)
 ![Security](https://img.shields.io/badge/Security-A+-success?logo=netlify&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
@@ -18,7 +18,7 @@ Un portafolio web moderno, seguro y responsivo construido con las últimas tecno
 - **🌟 Animaciones Interactivas**: Implementadas con Framer Motion
 - **🌗 Tema claro y oscuro**: sigue la preferencia del sistema y recuerda tu elección, sin
   destello al cargar
-- **⚡ Rendimiento Optimizado**: Construido con Vite 7 para carga ultrarrápida
+- **⚡ Rendimiento Optimizado**: Construido con Vite 8 para carga ultrarrápida
 - **🛡️ Seguridad Reforzada**: Headers HTTP de seguridad, CSP estricto, protección anti-clickjacking
 - **🔒 Protección de Datos**: Email sin `mailto:` en el HTML, enlaces externos con `rel="noopener noreferrer"`
 - **🎯 Type-Safe**: Desarrollo con TypeScript para mayor confiabilidad
@@ -29,10 +29,10 @@ Un portafolio web moderno, seguro y responsivo construido con las últimas tecno
 
 ### Core Technologies
 - **React 19** - Biblioteca moderna para interfaces de usuario reactivas
-- **TypeScript 5** - Superset de JavaScript con tipado estático
-- **Vite 7** - Build tool de próxima generación, ultrarrápido
+- **TypeScript 6** - Superset de JavaScript con tipado estático
+- **Vite 8** - Build tool de próxima generación, ultrarrápido
 - **Tailwind CSS 4** - Framework de CSS utility-first con nuevas capacidades
-- **Framer Motion 12** - Biblioteca avanzada de animaciones para React
+- **Framer Motion 15** - Biblioteca avanzada de animaciones para React
 
 ### UI & Icons
 - **lucide-react** - Iconos modernos y consistentes
@@ -107,7 +107,7 @@ npm run type-check
 # primera vez en produccion, con la pagina en blanco.
 
 # Formato (Prettier). CI corre `format:check`, que falla si algo esta sin
-# formatear. Los .md quedan fuera a proposito: ROADMAP y CONTEXT estan
+# formatear. Los .md quedan fuera a proposito: ROADMAP, HISTORY y CONTEXT estan
 # maquetados a mano y Prettier reflotaria sus tablas.
 npm run format
 npm run format:check
@@ -124,7 +124,7 @@ npm run build && npm run test:e2e
 npm run test:visual
 
 # Presupuestos de Lighthouse: falla si a11y/SEO/buenas practicas bajan de 100,
-# si el LCP pasa de 2,5 s o si el JS transferido pasa de 160 kB. Corre en CI.
+# si el LCP pasa de 1,2 s o si el JS transferido pasa de 160 kB. Corre en CI.
 npm run lighthouse
 
 # Medir FCP/LCP/CLS del build (requiere `npm run preview` en otra terminal)
@@ -190,12 +190,13 @@ diferencia— queda como artefacto de la corrida de CI.
 
 ## 📚 Documentación del proyecto
 
-Este README explica **cómo usar** el proyecto. Lo demás vive en tres archivos con un
+Este README explica **cómo usar** el proyecto. Lo demás vive en cuatro archivos con un
 propósito distinto cada uno, y conviene no mezclarlos:
 
 | Archivo | Responde a |
 |---|---|
-| [ROADMAP.md](ROADMAP.md) | **Qué falta.** 61 tareas con ID permanente, ordenadas por severidad, con criterio de aceptación y una nota de cierre que dice cómo se verificó. |
+| [ROADMAP.md](ROADMAP.md) | **Qué falta.** Las tareas abiertas, con ID permanente y criterio de aceptación. |
+| [HISTORY.md](HISTORY.md) | **Qué se hizo.** Las 59 tareas cerradas, con una nota de cierre que dice cómo se verificó cada una. |
 | [CONTEXT.md](CONTEXT.md) | **Por qué se decidió así.** Trampas encontradas, mediciones y decisiones con su razón. Antes de cambiar algo que parezca raro, mirar aquí. |
 | [CHANGELOG.md](CHANGELOG.md) | **Qué cambió**, en formato Keep a Changelog. |
 
@@ -341,7 +342,7 @@ vercel --prod
 > **GitHub Pages no está soportado, y es a propósito.** Necesitaría fijar `base` en
 > `vite.config.ts` y, sobre todo, perdería **todas** las cabeceras de `netlify.toml`: el CSP,
 > el `Cache-Control` por tipo de archivo y el `Content-Type` del sitemap. Media docena de
-> tareas del roadmap viven en ese archivo.
+> tareas de [HISTORY.md](HISTORY.md) viven en ese archivo.
 
 ## 🔧 Personalización
 
@@ -381,11 +382,12 @@ expone al frontend las variables con prefijo `VITE_`.
 ## 📈 Características Técnicas
 
 ### Performance
-- Build ultrarrápido con Vite 7
+- Build ultrarrápido con Vite 8
 - Cache inmutable **solo** en lo que lleva hash de contenido (`/assets/*.js`, `/assets/*.css`)
   y en las fuentes, cuyo nombre se cambia al actualizarlas
 - Imágenes con `loading="lazy"` nativo
-- **Sin code splitting, y es deliberado**: un único chunk de ~127 kB gzip. Medido con
+- **Sin code splitting propio, y es deliberado**: un chunk principal de ~134 kB gzip. Aparte solo
+  va el `layout` de Framer Motion, que su entrada `async` carga cuando hace falta. Medido con
   `npm run analyze`, dividirlo no ayudaría al LCP — `Hero.tsx` y `Navbar.tsx` importan Framer
   Motion, así que diferir lo de debajo del pliegue no lo sacaría del camino crítico. El
   razonamiento completo está en [docs/analisis-bundle-2026-09-09.md](docs/analisis-bundle-2026-09-09.md)
@@ -403,10 +405,10 @@ expone al frontend las variables con prefijo `VITE_`.
 - Enlaces externos con `rel="noopener noreferrer"`
 
 ### Code Quality
-- **Type Safety** completo con TypeScript 5
+- **Type Safety** completo con TypeScript 6
 - **Clean Code**: Estructura modular y componentes reutilizables
 - **Responsive**: Mobile-first design
-- **Animations**: Smooth animations con Framer Motion 12
+- **Animations**: Smooth animations con Framer Motion 15
 - **Accesibilidad**: contraste AA verificado en botones, badges y texto de acento;
   `prefers-reduced-motion` respetado también en el texto animado; skip link y foco
   visible. axe-core audita la página entera **en los dos temas** en cada push (T2-09, T3-07)

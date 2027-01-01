@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
  * Nada lo detectaba. Esto sí.
  */
 
-const DOCS = ["README.md", "ROADMAP.md", "CONTEXT.md", "CHANGELOG.md"];
+const DOCS = ["README.md", "ROADMAP.md", "HISTORY.md", "CONTEXT.md", "CHANGELOG.md"];
 
 /** Destinos que sí son rutas relativas legítimas dentro del repositorio. */
 const esRelativoLegitimo = (destino: string) =>

@@ -20,14 +20,15 @@ meses después, o desde otro equipo y otra sesión de chat, sin perder nada de l
 | **Repositorio** | https://github.com/xfiberex/portafolio-web-rajb |
 | **Producción** | https://portafolio-web-rajb.netlify.app/ |
 | **Versión declarada** | `2.0.0` en `package.json`, etiquetada como `v2.0.0` (T2-21) |
-| **Stack** | React 19.3 · TypeScript 5.9 · Vite 7.3 · Tailwind CSS 4.3 · Framer Motion 12.43 |
-| **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 7 y ESLint 10); `npm run lighthouse` pide ≥ 22.19 |
+| **Stack** | React 19.3 · TypeScript 6.0 · Vite 8.4 · Tailwind CSS 4.3 · Framer Motion 15.1 |
+| **Node** | 22 en CI y en Netlify. Mínimo real: ≥ 20.19 (Vite 8 y ESLint 10); `npm run lighthouse` pide ≥ 22.19 |
 | **Despliegue** | Netlify, build `npm run build`, publica `dist/` |
-| **Nº de pruebas** | **110** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
-| **Build medido** | 429.41 kB JS (139.51 kB gzip) · 34.83 kB CSS (7.06 kB gzip) · un solo chunk |
-| **Imágenes publicadas** | 342 kB (6 capturas WebP + la tarjeta social). Antes: 1.68 MB |
+| **Nº de pruebas** | **95** unitarios (Vitest) + **43** e2e + **6** snapshots visuales (Playwright). Todos en CI |
+| **Build medido** | 399.24 kB JS inicial (134.03 kB gzip) · 35.16 kB CSS (7.19 kB gzip) · el `layout` de Framer Motion va aparte (11.79 kB gzip) |
+| **Imágenes publicadas** | 288 kB (5 capturas WebP + la tarjeta social). Antes: 1.68 MB |
 | **Peticiones a terceros** | **0.** La fuente se auto-hospeda desde 2026-09-08 |
-| **Planificación** | [ROADMAP.md](ROADMAP.md) — 2 tareas abiertas (T4-01 y T4-06); Tiers 0 a 3 cerrados |
+| **Planificación** | [ROADMAP.md](ROADMAP.md) — 2 tareas abiertas (T4-01 y T4-06) |
+| **Tareas cerradas** | [HISTORY.md](HISTORY.md) — 59, con su nota de cierre |
 | **Historial** | [CHANGELOG.md](CHANGELOG.md) |
 | **Última actualización** | 2026-12-31 |
 
@@ -68,8 +69,8 @@ portafolio-web-rajb/
 │                               hashes distintos (ver decisiones).
 ├── .prettierrc.json            printWidth 120, elegido midiendo los anchos reales
 │                               del repositorio, no por defecto.
-├── .prettierignore             Excluye los .md: ROADMAP y CONTEXT estan maquetados
-│                               a mano y Prettier reflotaria sus tablas.
+├── .prettierignore             Excluye los .md: ROADMAP, HISTORY y CONTEXT estan
+│                               maquetados a mano y Prettier reflotaria sus tablas.
 ├── public/
 │   ├── projects/               Capturas de los proyectos, en WebP (ver decisiones).
 │   ├── fonts/                  Inter auto-hospedada (variable, subsets latin y latin-ext)
@@ -107,6 +108,7 @@ portafolio-web-rajb/
 │   │       ├── SectionHeader.tsx  h2 + subtítulo, con tamaños únicos para todas las secciones.
 │   │       ├── SkipLink.tsx       Salta los 8 enlaces del nav. Invisible hasta recibir foco.
 │   │       ├── TechTags.tsx       Lista de tecnologías, compartida por proyectos y competencias.
+│   │       ├── iconos-marca.ts    GitHub y LinkedIn: lucide-react 1 retiró los logotipos.
 │   │       ├── Lightbox.tsx       Visor modal con el contrato completo de diálogo.
 │   │       └── ErrorBoundary.tsx   Fallback sin dependencias cuando el árbol React revienta.
 │   ├── data/                   Contenido del portafolio, tipado. Editar aquí, no en los
@@ -148,8 +150,7 @@ tema claro con conmutador (T3-05/06/07), Prettier en CI (T3-17), el pulido de in
 (T3-08…T3-12) y la limpieza de `TechIcon` (T3-15/16). Todo lo cerrado tiene prueba, y cada
 prueba nueva se validó rompiendo a propósito el código que protege.
 
-**Abierto (6):** T2-21 (etiquetar `v2.0.0` en git: la hace el dueño del repo) y cinco de
-Tier 4, todas opcionales. Detalle en [ROADMAP.md](ROADMAP.md).
+**Abierto (2):** T4-01 y T4-06, las dos opcionales. Detalle en [ROADMAP.md](ROADMAP.md).
 
 Lo que la sesión del 2026-09-10 dejó aprendido y conviene no olvidar:
 
@@ -162,7 +163,7 @@ Lo que la sesión del 2026-09-10 dejó aprendido y conviene no olvidar:
   `playwright.config.ts`; las pruebas que necesitan el claro lo piden con `emulateMedia`.
 - **El reparto en columnas de Competencias está calculado**, no a ojo (`columna` en
   `src/data/skills.ts`). Si cambia el contenido y `e2e/pulido.spec.ts` falla por el
-  estiramiento, hay que recalcularlo (procedimiento en ROADMAP, T3-12), midiendo los altos
+  estiramiento, hay que recalcularlo (procedimiento en HISTORY, T3-12), midiendo los altos
   **en Windows y en Linux**: el texto parte distinto y puede pasar en uno y fallar en el otro.
 - **Una prueba «flaky» sin causa encontrada: el skip link** (`e2e/navegacion.spec.ts`). Falló
   una vez en CI (el enlace existía pero no recibió el foco tras el primer Tab) y pasó en el
@@ -606,8 +607,8 @@ gzip. Lo que no modela es lo que gana el prerender: que el contenido se pinta **
 descargar y ejecutar 127 kB de JS**.
 
 Se decide por la medición real, y Lighthouse se queda como **presupuesto** —su trabajo es
-avisar si algo crece—, no como medida de la experiencia. Con el margen en 112 ms (antes 282),
-lo primero que hay que mirar si el presupuesto rompe es cuánto ha crecido el HTML.
+avisar si algo crece—, no como medida de la experiencia. Con Lighthouse 13 el LCP sale en unos
+905 ms y el límite está en 1200 (con la 12 eran 2388 de 2500: no se comparan). Lo primero que hay que mirar si el presupuesto rompe es cuánto ha crecido el HTML.
 
 Regla general que deja esto: cuando dos herramientas se contradicen, gana la que **mide** un
 navegador de verdad sobre la que **estima** — y antes de creerse ninguna, repetir la tanda. La
@@ -869,6 +870,17 @@ Se dividiría lo que no cuesta y seguiría cargándose lo que sí.
 Se revisa si el bundle pasa de ~200 kB gzip, o si se deja de usar Framer Motion por encima
 del pliegue — entonces sí tendría sentido aislarlo en un chunk diferido.
 
+**Desde Framer Motion 15 (2026-12-31), `motion` se importa de `framer-motion/async`**, no de
+`framer-motion`. El código propio sigue sin dividirse, pero la parte de `layout`, que solo usa el
+indicador del navbar, llega aparte cuando hace falta. Medido: 131 kB de JS en Lighthouse frente a
+144 con la entrada normal (límite 160), con el mismo LCP. Un solo `import { motion } from
+"framer-motion"` basta para perder la diferencia.
+
+### TypeScript se queda en la 6 *(2026-12-31)*
+
+`typescript-eslint` 8.79 admite TypeScript `<6.1.0`, y su versión alfa también. Con la 7, el lint
+quedaría sin soporte. Para saber si ya se puede: `npm view typescript-eslint peerDependencies`.
+
 ### Los iconos que faltaban, y por qué dos siguen faltando *(T2-22, cerrada 2026-09-09)*
 
 El caso que lo destapó: `TechIcon.tsx` tenía la entrada `"Windows Forms"` y la regla
@@ -909,7 +921,7 @@ icono sin sacarlo de la lista, falla igual que si añade un tag sin icono.
 | `npm run lint` | ESLint sobre 53 archivos | — |
 | `npm run format:check` | Prettier sobre 63 archivos. Falla si algo esta sin formatear | Corre en CI tras el lint |
 | `npm run format` | Aplica el formato | Los `.md` quedan fuera (`.prettierignore`) |
-| `npm test` | 110 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
+| `npm test` | 95 tests unitarios (Vitest). Funciones puras y coherencia de documentos | — |
 | `npm run test:e2e` | 43 tests de extremo a extremo (Playwright) sobre el build | Chromium instalado |
 | `npm run test:visual` | 6 snapshots del pliegue (2 temas x 3 anchos), sin tolerancia | Lineas base por plataforma |
 | `npm run lighthouse` | Presupuestos de rendimiento | Chrome instalado |
