@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion/async";
 import { GraduationCap } from "lucide-react";
 import { education } from "../data/education";
 import { fadeUpVariant, sectionViewport, staggerContainer } from "../lib/animations";

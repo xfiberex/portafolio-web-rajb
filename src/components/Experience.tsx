@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion/async";
 import { Briefcase } from "lucide-react";
 import { experience } from "../data/experience";
 import { sectionViewport, slideLeftVariant, staggerContainer } from "../lib/animations";

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion/async";
 import { ExternalLink } from "lucide-react";
 import { certificates } from "../data/certificates";
 import { fadeUpVariant, sectionViewport } from "../lib/animations";

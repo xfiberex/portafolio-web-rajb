@@ -5,6 +5,8 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
+    /* TypeScript 6 ya no incluye solo los @types instalados. Los tests usan node:fs. */
+    "types": ["node"],
 
     /* Bundler mode */
     "moduleResolution": "bundler",

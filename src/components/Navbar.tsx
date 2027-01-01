@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion/async";
 import useScrollspy from "../hooks/useScrollspy";
 import useTheme from "../hooks/useTheme";
 import useHidratado from "../hooks/useHidratado";

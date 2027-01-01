@@ -1,5 +1,5 @@
 import type { SyntheticEvent } from "react";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion/async";
 import type { Project } from "../../types";
 import { cardLift, fadeUpVariant } from "../../lib/animations";
 import { placeholderImage, toAssetUrl } from "../../lib/assets";

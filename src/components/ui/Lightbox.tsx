@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion/async";
 import { X } from "lucide-react";
 
 interface LightboxProps {

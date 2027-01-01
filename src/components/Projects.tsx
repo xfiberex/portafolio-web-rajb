@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion/async";
 import { projects } from "../data/projects";
 import { sectionViewport, staggerContainer } from "../lib/animations";
 import Section from "./ui/Section";

@@ -18,11 +18,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Node 22 para igualar NODE_VERSION de netlify.toml: si el build
       # pasa acá, pasa en el deploy.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -42,8 +42,8 @@ jobs:
         run: npm run lint
 
       # Paso propio y no `--write`: en CI el formato solo se comprueba.
-      # Los .md quedan fuera (ver .prettierignore): ROADMAP y CONTEXT
-      # estan formateados a mano y Prettier los reflotaria.
+      # Los .md quedan fuera (ver .prettierignore): ROADMAP, HISTORY y
+      # CONTEXT estan formateados a mano y Prettier los reflotaria.
       - name: Formato (Prettier)
         run: npm run format:check
 
@@ -78,11 +78,11 @@ jobs:
       # vuelve a lanzar Playwright y eso vacia test-results/. `always()` y no
       # `failure()`: una prueba «flaky» deja el job en verde, y su intento
       # fallido es precisamente el que hay que poder mirar. Si no fallo nada,
-      # solo queda test-results/.last-run.json, que upload-artifact v4 excluye
+      # solo queda test-results/.last-run.json, que upload-artifact excluye
       # por ser oculto: sin ficheros, `ignore` hace que no se suba nada.
       - name: Guardar trazas de e2e si algun intento fallo
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trazas-e2e
           path: test-results/
@@ -118,7 +118,7 @@ jobs:
       # es test-results/, con las imagenes esperada/obtenida/diferencia.
       - name: Guardar diferencias de snapshots si fallan
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: diferencias-visuales
           path: test-results/
@@ -127,7 +127,7 @@ jobs:
 
       - name: Guardar el informe de Lighthouse si falla
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lighthouse-report
           path: .lighthouseci/

@@ -1,6 +1,6 @@
 # =============================================================================
 # NETLIFY CONFIGURATION - PRODUCTION HARDENED SECURITY
-# Portafolio Web - React 19 + Vite 7 + Tailwind CSS 4
+# Portafolio Web - React 19 + Vite 8 + Tailwind CSS 4
 # Last Updated: 2026
 # =============================================================================
 
@@ -9,7 +9,7 @@
   command = "npm run build"
 
 # Fijado explícitamente para no depender del default de Netlify, que puede cambiar.
-# Vite 7 requiere ^20.19.0 || >=22.12.0 y ESLint 10 requiere ^20.19.0 || ^22.13.0 || >=24
+# Vite 8 requiere ^20.19.0 || >=22.12.0 y ESLint 10 requiere ^20.19.0 || ^22.13.0 || >=24
 [build.environment]
   NODE_VERSION = "22"
 

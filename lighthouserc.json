@@ -1,5 +1,5 @@
 {
-  "//": "Presupuestos de rendimiento y calidad (T2-08). Corre en CI contra el build servido por `vite preview`, no contra el servidor de desarrollo. Los umbrales salen de una linea base medida el 2026-09-09, no de valores por defecto: cada uno lleva su margen anotado abajo.",
+  "//": "Presupuestos de rendimiento y calidad (T2-08). Corre en CI contra el build servido por `vite preview`, no contra el servidor de desarrollo. Los umbrales salen de una linea base medida el 2026-09-09, no de valores por defecto: cada uno lleva su margen anotado abajo. El del LCP se rebajo de 2500 a 1200 ms el 2026-12-31: Lighthouse 13 lo calcula de otra forma y el sitio marca unos 905.",
   "ci": {
     "collect": {
       "startServerCommand": "npm run preview",
@@ -16,7 +16,7 @@
         "categories:seo": ["error", { "minScore": 1 }],
         "categories:best-practices": ["error", { "minScore": 1 }],
 
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 1200 }],
         "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
         "total-blocking-time": ["error", { "maxNumericValue": 300 }],
 

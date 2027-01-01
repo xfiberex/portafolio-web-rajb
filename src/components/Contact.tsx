@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion/async";
 import { Mail, Send } from "lucide-react";
 import { fadeUpVariant, sectionViewport } from "../lib/animations";
 import Section from "./ui/Section";

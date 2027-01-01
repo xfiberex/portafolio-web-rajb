@@ -1,5 +1,6 @@
-import { ArrowRight, Github, Linkedin } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion/async";
+import { Github, Linkedin } from "./ui/iconos-marca";
 import { TypeAnimation } from "react-type-animation";
 import { fadeUpVariant, staggerContainer } from "../lib/animations";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";

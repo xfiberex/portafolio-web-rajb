@@ -1,4 +1,5 @@
-import { Github, Heart, Linkedin } from "lucide-react";
+import { Heart } from "lucide-react";
+import { Github, Linkedin } from "./ui/iconos-marca";
 
 const linkClass =
   "inline-flex items-center gap-1.5 rounded-lg px-3 py-3 text-sm text-muted hover:bg-surface-hover hover:text-foreground";

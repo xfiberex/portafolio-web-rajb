@@ -73,7 +73,7 @@ console.log(
     `buenas practicas ${porCategoria("best-practices")} · SEO ${porCategoria("seo")}`,
 );
 console.log(
-  `  LCP ${Math.round(porAuditoria("largest-contentful-paint"))} ms (umbral 2500) · ` +
+  `  LCP ${Math.round(porAuditoria("largest-contentful-paint"))} ms (umbral 1200) · ` +
     `TBT ${Math.round(porAuditoria("total-blocking-time"))} ms (300) · ` +
     `CLS ${porAuditoria("cumulative-layout-shift").toFixed(3)} (0.1) · ` +
     `JS ${kB(js)} kB (160)`,

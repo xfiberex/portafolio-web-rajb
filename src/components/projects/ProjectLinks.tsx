@@ -1,4 +1,5 @@
-import { ExternalLink, Github, Maximize2 } from "lucide-react";
+import { ExternalLink, Maximize2 } from "lucide-react";
+import { Github } from "../ui/iconos-marca";
 import type { Project } from "../../types";
 import { safeExternalUrl } from "../../lib/assets";
 
