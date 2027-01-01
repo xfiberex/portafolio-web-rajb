@@ -19,10 +19,10 @@ export const experience: Experience[] = [
     location: "Santo Domingo Oeste",
     period: "Marzo 2023 - Mayo 2024",
     achievements: [
-      "Diagnóstico y resolución de fallos de hardware y software en equipos de clientes.",
-      "Instalación y configuración de sistemas operativos.",
-      "Asesoría en la adquisición de nuevos equipos.",
-      "Soporte presencial y remoto.",
+      "Diagnostiqué y resolví fallos de hardware y software en equipos de clientes.",
+      "Instalé y configuré sistemas operativos.",
+      "Asesoré a clientes en la compra de equipos nuevos.",
+      "Di soporte presencial y remoto.",
     ],
   },
   {
@@ -31,10 +31,10 @@ export const experience: Experience[] = [
     location: "Santo Domingo, Distrito Nacional",
     period: "Octubre 2022 - Diciembre 2022",
     achievements: [
-      "Preparación y configuración de tabletas y dispositivos móviles para el operativo censal.",
-      "Registro y asignación de dispositivos a los censistas.",
-      "Soporte técnico en terreno durante el levantamiento.",
-      "Coordinación con otros equipos de soporte para garantizar una distribución eficiente de los dispositivos y la cobertura de los polígonos asignados.",
+      "Preparé y configuré tabletas y dispositivos móviles para el operativo censal.",
+      "Registré los dispositivos y los asigné a los censistas.",
+      "Di soporte técnico en terreno durante el levantamiento.",
+      "Coordiné con otros equipos de soporte la distribución de los dispositivos para cubrir los polígonos asignados.",
     ],
   },
 ];
